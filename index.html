@@ -16,14 +16,37 @@
 <section id="pick" class="equipment"><div class="wrap">
  <header class="foliohead"><p class="eyebrow">Оборудование</p><p class="folio">ДИФФУЗИОННЫЕ ДИСПЕНСЕРЫ</p></header>
  <div class="equipmentGrid">
-  <figure id="plan" class="blueprint" aria-label="Условная схема помещения. Не расчёт покрытия.">
-   <div class="planTop"><span>ПЛАН ПОМЕЩЕНИЯ</span><span id="planScale">A — 01</span></div>
+  <figure id="plan" class="blueprint" data-kind="retail" aria-label="Условная схема помещения. Не расчёт покрытия.">
+   <div class="planTop"><span id="planTitle">ПЛАН БУТИКА</span><span id="planScale">A — 01</span></div>
    <svg viewBox="0 0 480 355" aria-hidden="true" fill="none">
-    <g class="planGeometry" stroke="currentColor">
-     <path stroke-width="1" opacity=".58" d="M75 41h330m-330-8v16m330-16v16M47 64v245m-8 0h16m-16-245h16m351 263H75m0-7v14m331-14v14"/>
-     <path stroke-width="2" d="M75 64h330v245H268m-47 0H75V64zM75 147h93v-25m0-21V64m164 0v83h73"/>
-     <path opacity=".58" d="M168 102a21 21 0 0 0-21 21h21m53 186a47 47 0 0 1 47-47v47M90 73h55v22H90zm258 9h43v18h-43zM92 235h52v48H92zm254 11h44v42h-44zM95 212h64m169 15h64"/>
-     <path opacity=".38" stroke-dasharray="3 7" d="M240 65v243M76 183h329"/>
+    <g class="planDims" stroke="currentColor" opacity=".49">
+      <path d="M75 41h330m-330-8v16m330-16v16M47 64v245m-8 0h16m-16-245h16m351 263H75m0-7v14m331-14v14"/>
+    </g>
+    <g class="planGeometry" data-blueprint="retail" stroke="currentColor">
+      <path class="walls" d="M75 64h330v245H269m-54 0H75V64zM75 136h126v-19m0-24V64M75 148h88m168-84v81h74"/>
+      <path class="furn" d="M201 94a23 23 0 0 0-23 23h23m14 192a54 54 0 0 1 54-54v54M92 75h45v40H92zM345 79h42v19h-42zm-255 91h28v91H90zm272-4h28v95h-28zM146 173h49v24h-49zm0 49h49v24h-49zm139-49h49v24h-49zm0 49h49v24h-49z"/>
+      <path class="guide" d="M240 66v241"/>
+    </g>
+    <g class="planGeometry" data-blueprint="office" stroke="currentColor">
+      <path class="walls" d="M75 64h330v245H119m-44-47V64zm0 245v-7m0 7h44M75 161h132m-31 0v48m0 27v73m95 0v-24m0-29v-57h134M275 64v98h130m-130 0h-24"/>
+      <path class="furn" d="M309 89h62v39h-62zM323 82h12m12 0h12m-36 53h12m12 0h12M93 89h55v25H93zm74 0h68v25h-68zM93 125h55v18H93zm74 0h68v18h-68zm130 96h33v31h-33zm57 0h33v31h-33zm-57 43h33v25h-33zm57 0h33v25h-33zM89 182h46v25H89zm0 50h46v25H89z"/>
+      <path class="guide" d="M78 182h326"/>
+    </g>
+    <g class="planGeometry" data-blueprint="hotel" stroke="currentColor">
+      <path class="walls" d="M75 111h60V64h210v47h60v198H273m-66 0H75V111zm0 65h61m-61 79h61m269-79h-62m62 79h-62M135 111h45m120 0h45"/>
+      <path class="furn" d="M181 81h118v14H181zm-87 115h45v13H94zm0 22h45v14H94zm247-22h45v13h-45zm0 22h45v14h-45zm-160 23h33v44h-33zm83 0h33v44h-33zm-48-110h49v19h-49zM206 309a38 38 0 0 1 38-38m29 38a38 38 0 0 0-38-38"/>
+      <path class="guide" d="M240 112v194"/>
+    </g>
+    <g class="planGeometry" data-blueprint="restaurant" stroke="currentColor">
+      <path class="walls" d="M75 64h330v245H131m-56-48V64zm0 245v-8m0 8h56M75 141h160m33 0h137M345 64v77"/>
+      <path class="furn" d="M89 80h139v20H89zM89 109h68v18H89zm273-23h29v33h-29zm-186 27h52v15h-52zM296 80h32v47h-32zM120 159h83m99 124h83"/>
+      <g class="furn"><circle cx="153" cy="197" r="20"/><circle cx="247" cy="197" r="20"/><circle cx="345" cy="197" r="20"/><circle cx="197" cy="265" r="20"/><circle cx="295" cy="265" r="20"/><path d="M126 187v20m54-20v20m40-20v20m54-20v20m44-20v20m54-20v20m-202 48v20m54-20v20m44-20v20m54-20v20"/></g>
+      <path class="guide" d="M75 231h330"/>
+    </g>
+    <g class="planGeometry" data-blueprint="other" stroke="currentColor">
+      <path class="walls" d="M75 64h246v69h84v176H130m-55-49V64zm0 245v-8m0 8h55M75 169h116m30 0h100v-36"/>
+      <path class="furn" d="M89 80h53v70H89zm43 134h83v53h-83zm152-21h96v29h-96zm44 49h52v45h-52z"/>
+      <path class="guide" d="M75 234h330M240 66v239"/>
     </g>
     <g class="planSignal" stroke="currentColor">
       <circle cx="240" cy="183" r="44"/><circle cx="240" cy="183" r="76" opacity=".52"/><circle cx="240" cy="183" r="106" opacity=".32" stroke-dasharray="4 7"/>

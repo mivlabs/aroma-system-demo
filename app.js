@@ -7,6 +7,13 @@ const aromas=[
  {name:'Вишня',type:'Цветочный, древесный'},
  {name:'Ангел',type:'Фрукты, ваниль и карамель'}
 ];
+const plans={
+ 'Бутик':['retail','Бутик: торговый зал','A — 01'],
+ 'Офис':['office','Офис: рабочая зона и переговорная','A — 02'],
+ 'Отель':['hotel','Отель: лобби и стойка','A — 03'],
+ 'Ресторан':['restaurant','Ресторан: гостевой зал','A — 04'],
+ 'Другое':['other','Зона произвольной формы','A — 05']
+};
 const el=id=>document.getElementById(id);
 const txt=(id,value)=>{el(id).textContent=value};
 let model=0,scent=0,review=false;
@@ -33,7 +40,10 @@ function render(){
  el('devices').replaceChildren(...models.map((item,i)=>choice(i,model,item.name,item.size+' · '+item.ml+' мл',i===rec?'Кандидат на проверку':'')));
  el('scents').replaceChildren(...aromas.map((item,i)=>choice(i,scent,item.name,item.type)));
  el('scentArt').dataset.scent=scent;
- txt('planRoom',room);txt('planScale',small?'A — 01':'A — 02');txt('planArea','· '+area);
+ const [kind,title,number]=plans[room];
+ txt('planRoom',room);txt('planScale',number);txt('planTitle',title);txt('planArea','· '+area);
+ el('plan').dataset.kind=kind;
+ el('plan').setAttribute('aria-label',title+'. Условная схема, не расчёт покрытия.');
  el('plan').dataset.scale=small?'small':'large';
  txt('artNumber','0'+(scent+1));txt('artName',a.name);
  txt('volume',m.name+' · запрос на '+m.ml+' мл. Наличие фасовки уточнит менеджер.');

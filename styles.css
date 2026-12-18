@@ -108,3 +108,20 @@ select{appearance:none;display:block;width:100%;min-height:44px;background:trans
 .specSheet div:last-child{padding-bottom:10px}
 .region{display:block;max-width:23rem;font-size:.76rem;margin:0 0 18px}
 .summary .region select{min-height:39px}
+.planTop{text-transform:uppercase}
+.planTop span:last-child{white-space:nowrap}
+.planGeometry{display:none}
+.blueprint[data-kind=retail] [data-blueprint=retail],
+.blueprint[data-kind=office] [data-blueprint=office],
+.blueprint[data-kind=hotel] [data-blueprint=hotel],
+.blueprint[data-kind=restaurant] [data-blueprint=restaurant],
+.blueprint[data-kind=other] [data-blueprint=other]{display:block}
+.planGeometry .walls{stroke-width:2}
+.planGeometry .furn{opacity:.62}
+.planGeometry .guide{opacity:.38;stroke-dasharray:3 7}
+.blueprint[data-kind=office]{--x:-25px;--y:20px}
+.blueprint[data-kind=hotel]{--x:0px;--y:26px}
+.blueprint[data-kind=restaurant]{--x:10px;--y:49px}
+.blueprint[data-kind=other]{--x:25px;--y:28px}
+.blueprint .planSignal{transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sig,1))}
+.blueprint[data-scale=large] .planSignal{--sig:1.13;transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sig))}
