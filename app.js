@@ -137,7 +137,14 @@ el('review').addEventListener('click',()=>{
 for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener('click',()=>{
  zone=b.dataset.zone;
  for(const other of document.querySelectorAll('.caseTabs button'))other.setAttribute('aria-pressed',String(other===b));
- txt('zoneTitle',zones[zone][1]);txt('zoneText',zones[zone][2]);document.querySelector('.caseArt').dataset.zone=zone;
+ txt('zoneTitle',zones[zone][1]);txt('zoneText',zones[zone][2]);
+ const view=el('hotelView');
+ view.dataset.zone=zone;
+ for(const image of view.querySelectorAll('img[data-zone-view]')){
+   if(image.dataset.zoneView===zone)image.removeAttribute('aria-hidden');
+   else image.setAttribute('aria-hidden','true');
+ }
+ txt('hotelViewCaption',b.querySelector('span').textContent+' / '+zones[zone][0]);
 });
 el('useZone').addEventListener('click',()=>{
  const nextZone=zones[zone][0];

@@ -9,18 +9,20 @@
  <div class="wrap caseWrap">
   <header class="caseMast"><p>Ароматизация больших пространств</p><p>Пример проектирования · не клиентский кейс</p></header>
   <div class="caseLead"><h2 id="caseTitle">Один отель.<br>Три разных зоны.</h2><p>Вход, стойка и лаунж могут ощущаться как одно пространство, даже если у них разная вентиляция и разный поток гостей. Поэтому начинаем не с прибора, а с маршрута.</p></div>
-  <figure class="caseArt">
-   <img src="lobby-scale.webp" alt="Архитектурная иллюстрация отеля: высокий каменный холл, стойка и зона отдыха" width="1536" height="1024" loading="lazy" decoding="async">
-   <figcaption>Интерьерная визуализация</figcaption>
-  </figure>
-  <div class="caseControls">
+  <div class="caseAtlas">
    <div class="caseTabs" role="group" aria-label="Зоны отеля">
-    <button type="button" aria-pressed="true" data-zone="entry"><span>01</span> Вход</button>
-    <button type="button" aria-pressed="false" data-zone="desk"><span>02</span> Стойка</button>
-    <button type="button" aria-pressed="false" data-zone="lounge"><span>03</span> Лаунж</button>
+    <button type="button" aria-pressed="true" aria-controls="hotelView" data-zone="entry"><span>01</span> Вход</button>
+    <button type="button" aria-pressed="false" aria-controls="hotelView" data-zone="desk"><span>02</span> Стойка</button>
+    <button type="button" aria-pressed="false" aria-controls="hotelView" data-zone="lounge"><span>03</span> Лаунж</button>
    </div>
-   <div class="caseReading" aria-live="polite"><h3 id="zoneTitle">Первое впечатление</h3><p id="zoneText">Открывающиеся двери меняют движение воздуха. На схеме отмечаем входную группу и проверяем, где аромат будет ощущаться стабильно.</p></div>
+   <figure id="hotelView" class="caseArt" data-zone="entry">
+    <img data-zone-view="entry" src="lobby-scale.webp" alt="Вход: вид из входной группы в высокий каменный холл" width="1536" height="1024" loading="lazy" decoding="async">
+    <img data-zone-view="desk" src="lobby-reception.webp" alt="Стойка: длинная бронзовая стойка и рабочие места регистрации" width="1536" height="1024" loading="lazy" decoding="async" aria-hidden="true">
+    <img data-zone-view="lounge" src="lobby-lounge.webp" alt="Лаунж: мягкие кресла и кожаный диван в тихой зоне отеля" width="1536" height="1024" loading="lazy" decoding="async" aria-hidden="true">
+    <figcaption><span id="hotelViewCaption">01 / Входная группа</span><span>Интерьерная визуализация</span></figcaption>
+   </figure>
   </div>
+  <div class="caseReading" aria-live="polite"><h3 id="zoneTitle">Первое впечатление</h3><p id="zoneText">Открывающиеся двери меняют движение воздуха. На схеме отмечаем входную группу и проверяем, где аромат будет ощущаться стабильно.</p></div>
   <div class="caseNext"><a href="#fragrance" class="textLink">Выбрать настроение пространства <span aria-hidden="true">↓</span></a><a href="#pick" id="useZone" class="textLink">Разобрать объект как отель <span aria-hidden="true">↓</span></a></div>
  </div>
 </section>

@@ -475,11 +475,6 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .caseLead h2,.requestIntro h2{color:inherit;font-size:clamp(2.75rem,6.6vw,7.65rem);line-height:.98;margin:0;letter-spacing:-.062em}
 .caseLead p,.requestIntro>p:not(.projectKicker){color:#4b4033;line-height:1.65;max-width:37ch;margin:0 0 .28rem;font-size:clamp(.95rem,1.3vw,1.12rem)}
 .caseArt{margin:0;position:relative;overflow:hidden;background:#584536;isolation:isolate}
-.caseArt img{display:block;width:100%;height:clamp(355px,51vw,650px);object-fit:cover;object-position:50% 59%;transition:object-position .75s cubic-bezier(.18,.68,.22,1)}
-.caseArt figcaption{position:absolute;bottom:0;right:0;color:#faeee1;background:#29251edb;padding:8px 13px;font-size:.69rem}
-.caseArt[data-zone="desk"] img{object-position:50% 42%}
-.caseArt[data-zone="lounge"] img{object-position:50% 72%}
-.caseControls{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,77px);align-items:start}
 .caseTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #796b584d;border-bottom:1px solid #796b584d}
 .caseTabs button{display:flex;gap:.55rem;align-items:center;min-height:54px;padding:9px 5px;background:none;border:0;border-bottom:2px solid transparent;text-align:left;color:#3b3024;cursor:pointer;font:inherit}
 .caseTabs button span{font-size:.68rem;color:#754639;font-variant-numeric:tabular-nums}
@@ -540,9 +535,8 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .brief .result pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .sources{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sources p{margin:0}
-@media(min-width:751px){.caseReading{min-height:107px}}
 @media(max-width:750px){
- .caseLead,.caseControls,.requestGrid{grid-template-columns:1fr}
+ .caseLead,.requestGrid{grid-template-columns:1fr}
  .caseLead{gap:15px}
  .caseMast{font-size:.68rem}
  .caseMast p:last-child{text-align:right}
@@ -573,3 +567,24 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .caseLead p{max-width:34ch}
 .scentStageActions #trailBurst[hidden],.specSheet[hidden],.clearModel[hidden],.compactDevice button[hidden]{display:none}
 @media(max-width:750px){.caseLead{grid-template-columns:1fr;gap:14px}.caseLead h2{font-size:clamp(2.38rem,8vw,3.8rem)}}
+
+/* Three independent views in the hotel walkthrough. */
+.caseAtlas{min-width:0}
+.caseAtlas .caseTabs{border-bottom:0}
+.caseAtlas .caseTabs button{padding-inline:clamp(7px,2.4vw,25px)}
+.caseAtlas .caseTabs button+button{border-left:1px solid #796b584d}
+.caseAtlas .caseTabs button[aria-pressed=true]{background:#dfd3bf}
+.caseAtlas .caseTabs button:focus-visible{outline-offset:-3px}
+.caseAtlas .caseArt{height:clamp(345px,50vw,645px)}
+.caseAtlas .caseArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .32s ease;object-position:50% 56%}
+.caseAtlas .caseArt img[data-zone-view="desk"]{object-position:50% 53%}
+.caseAtlas .caseArt img[data-zone-view="lounge"]{object-position:50% 53%}
+.caseArt[data-zone="entry"] img[data-zone-view="entry"],.caseArt[data-zone="desk"] img[data-zone-view="desk"],.caseArt[data-zone="lounge"] img[data-zone-view="lounge"]{opacity:1;z-index:1}
+.caseArt figcaption{position:absolute;z-index:2;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;gap:12px;padding:27px clamp(13px,3vw,34px) 13px;background:linear-gradient(transparent,#16130ede);color:#fff3df;font-size:clamp(.65rem,1.1vw,.83rem)}
+.caseArt figcaption span:last-child{text-align:right}
+.caseReading{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;min-height:77px;align-items:start;border-top:1px solid #796b584d;padding-top:13px}
+@media(max-width:750px){
+ .caseAtlas .caseArt{height:clamp(275px,75vw,440px)}
+ .caseReading{grid-template-columns:1fr;min-height:auto;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.caseAtlas .caseArt img{transition:none}}
