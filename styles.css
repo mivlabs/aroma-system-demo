@@ -379,11 +379,9 @@ main .scentHeadline h2{font-size:clamp(3.9rem,12vw,13.2rem);line-height:1;letter
 .scentArt[data-scent="5"] .scentHeadline h2{font-size:clamp(2.7rem,9.3vw,11rem)}
 .scentArt.arriving:before{animation:arrival 1.65s cubic-bezier(.15,.55,.3,1) both}
 @keyframes arrival{from{transform:scale(1.075);filter:brightness(.7)}to{transform:scale(1);filter:brightness(1)}}
-.scentGlass{position:absolute;inset:0;display:none;pointer-events:none;z-index:-1;overflow:hidden}
+.scentGlass{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:-1}
 .scentArt[data-scent="3"] .scentGlass{display:block}
-.scentGlass i{position:absolute;top:-18px;left:var(--dx);width:var(--dw);height:calc(var(--dw) * 1.8);border-radius:68% 63% 70% 73% / 78% 65% 60% 56%;opacity:0;background:radial-gradient(ellipse at 29% 15%,#fafffcdd,transparent 30%),radial-gradient(ellipse at 71% 75%,#c9e8e4a8,transparent 54%),linear-gradient(142deg,#f3faf51c,#749a9d57 65%,#0a1c2994);box-shadow:1px 5px 5px #06141b74;backdrop-filter:blur(.6px)}
-.scentArt[data-scent="3"].arriving .scentGlass i{animation:dropFall var(--dd) var(--dt) ease-in both}
-@keyframes dropFall{0%{opacity:0;transform:translate(0,0) scaleY(.85)}14%{opacity:.82}70%{opacity:.69}100%{opacity:0;transform:translate(-9px,74svh) scaleY(1.68)}}
+.scentArt[data-scent="3"].arriving .scentGlass{animation:arrival var(--scene-speed) cubic-bezier(.15,.55,.3,1) both}
 .scentStrip{grid-template-columns:repeat(6,minmax(0,1fr))}
 .scentStrip .choice{grid-template-columns:19px minmax(0,1fr);gap:6px;padding:12px clamp(8px,1.25vw,23px)}
 .scentStrip .choice .mark{display:none}
@@ -436,7 +434,6 @@ main .scentHeadline h2{font-size:clamp(3.9rem,12vw,13.2rem);line-height:1;letter
 .scentPager button{background:#12161168;border:1px solid #fff9e589;color:#fff9e5;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.04rem;line-height:1}
 .scentPager button:hover{background:#223022cc}
 @media(max-width:600px){.scentPager{gap:9px}.scentPager button{width:44px;height:44px}.scentCover{min-height:clamp(345px,59svh,560px)}}
-@media(prefers-reduced-motion:reduce){.scentArt.arriving:before,.scentArt[data-scent="3"].arriving .scentGlass i{animation:none}}
 
 #briefScent{color:#f6eed5}
 /* Quiet labels, not tracked, uppercase section stamps. Keep the approved hero unchanged. */
@@ -448,15 +445,20 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .trailHeader #trailHeading{font-family:Prata,Georgia,serif;font-size:clamp(1.11rem,1.65vw,1.62rem);font-weight:400;letter-spacing:-.025em;color:#f6f0e2}
 .trailHeader,.trailControls{border-color:#f6f0e281}
 .trailIndex,.scentPager .scentCount{font-family:Golos,Arial,sans-serif;letter-spacing:.015em}
-.trail #trailFront{z-index:3;pointer-events:none;mask-image:linear-gradient(180deg,transparent 0%,black 11% 83%,#0007 90%,transparent 99%)}
+.trail #trailFront{z-index:3;pointer-events:none;mask-image:linear-gradient(180deg,#0009 0%,black 9% 85%,#0008 100%)}
 .trail #trailCanvas{pointer-events:none}
 @media(max-width:600px){
  main .folio,main .venueSerial,main .venueImageLabel,main .devicePlateHeader,main .deviceTag,main .ticketHead span,main .planTop,main .planBottom{font-size:.65rem}
 }
-.scentGlass i{width:calc(var(--dw) * 1.65);height:calc(var(--dw) * 2.65);border-radius:68% 63% 70% 73% / 78% 65% 60% 56%;background:radial-gradient(ellipse at 29% 21%,#fff 0%,#fffff8ee 7%,#e0fffc3b 15%,transparent 34%),radial-gradient(ellipse at 73% 80%,#eefff7d9,transparent 58%),linear-gradient(142deg,#fff9e70a,#83bec23d 63%,#091e2790);box-shadow:inset -1px -1px 2px #e6fffb83,inset 1px 1px 2px #f6fff37a,1px 5px 5px #06141b74;backdrop-filter:blur(.85px)}
-.scentGlass i:after{content:"";position:absolute;bottom:57%;left:44%;width:1px;height:20px;background:linear-gradient(0deg,#ddffff89,transparent);transform:translateY(-46%)}
 .scentArt[data-scent="4"]:before,.scentArt[data-scent="3"]:before{background-image:linear-gradient(180deg,#07100872,transparent 27%,transparent 51%,#080b09b8 100%),var(--art);background-position:56% 48%}
 .scentStrip .choice[data-key="3"]{--plate:url('waterfall-card.webp')}
 .scentStrip .choice[data-key="4"]{--plate:url('pine-card.webp')}
 .trail[data-scent="3"]:before,.trail[data-scent="4"]:before{opacity:calc(.58 - var(--diffusion)*.19)}
 .trail[data-scent="3"] #trailCanvas,.trail[data-scent="4"] #trailCanvas{opacity:.79}
+
+/* Small independent crops for the filmstrip. */
+.scentStrip .choice[data-key="0"]{--plate:url("vanilla-card.webp")}
+.scentStrip .choice[data-key="1"]{--plate:url("orchard-card.webp")}
+.scentStrip .choice[data-key="2"]{--plate:url("angel-card.webp")}
+.scentStrip .choice[data-key="5"]{--plate:url("tea-card.webp")}
+@media(prefers-reduced-motion:reduce){.scentArt.arriving:before,.scentArt[data-scent="3"].arriving .scentGlass{animation:none}}
