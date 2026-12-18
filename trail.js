@@ -1,125 +1,124 @@
 (() => {
-  const panel = document.getElementById('trail');
-  const canvas = document.getElementById('trailCanvas');
-  const ctx = canvas.getContext('2d');
-  const burst = document.getElementById('trailBurst');
-  if (!ctx) { burst.hidden = true; return; }
-  burst.hidden = false;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const palettes = [
-    { deep:'95,49,22', mid:'194,114,64', light:'247,214,178', turn:1.04, lift:.70 },
-    { deep:'97,21,52', mid:'196,57,96', light:'251,173,192', turn:1.38, lift:.51 },
-    { deep:'58,72,49', mid:'133,152,119', light:'230,237,204', turn:.86, lift:.76 }
+  const panel=document.getElementById('trail');
+  const canvas=document.getElementById('trailCanvas');
+  const burst=document.getElementById('trailBurst');
+  const ctx=canvas.getContext('2d');
+  if(!ctx){burst.hidden=true;return;}
+  burst.hidden=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const palettes=[
+    {deep:'105,65,30',mid:'211,149,91',light:'250,218,170',curl:1.04},
+    {deep:'111,23,48',mid:'196,66,100',light:'250,174,197',curl:1.29},
+    {deep:'65,83,61',mid:'154,175,134',light:'229,238,204',curl:.83},
+    {deep:'24,75,95',mid:'85,151,171',light:'197,239,244',curl:.94},
+    {deep:'43,73,43',mid:'101,149,89',light:'214,238,174',curl:.88},
+    {deep:'60,87,27',mid:'138,166,68',light:'228,241,172',curl:.96}
   ];
-  let width = 0, height = 0, visible = false, frame = 0, until = 0;
-  let progress = .55, aim = .55, pulseAt = -9999, opened = false;
-  const clamp = (v, min=0, max=1) => Math.min(max, Math.max(min, v));
+  let w=0,h=0,frame=0,visible=false,opened=false;
+  let progress=.4,target=.4,burstAt=-1e6;
+  const clamp=(v)=>Math.max(0,Math.min(1,v));
+  const ease=(v)=>v*v*(3-2*v);
 
-  function field(s, u, a, phase, extent, p, w, h) {
-    // Smooth streamlines with staggered starts and gently divergent tips.
-    const fade = Math.sin(Math.PI * Math.pow(u, .77));
-    const spread = .047 + .24 * u;
-    const turn = s * 2.6 + u * (4.8 * p.turn) + phase * .47;
-    const x = w * (.12 + (.95 * extent) * u + .065 * Math.sin(turn) * fade + s * spread * .16);
-    const y = h * (.70 - p.lift * extent * u + .14 * Math.sin(7.5 * u + phase * .32) * fade
-      + s * spread * .41 + a * Math.sin(turn) * fade);
-    return [x, y];
+  function field(layer,side,u,extent,t,p){
+    const corridor=Math.sin(Math.PI * Math.pow(u,.82));
+    const sweep=layer===1 ? 1-u : u;
+    const y0=[.80,.28,.59][layer],y1=[.05,.65,.36][layer];
+    const x=(-.18+1.37*sweep)*extent+.5*(1-extent)
+      +.10*Math.sin(5.4*u*p.curl+layer*1.6+t+side*1.1)*corridor;
+    const bend=.17*Math.sin(4.9*u*p.curl+layer*.8+t*.6)
+      +.085*Math.sin(10.2*u+layer*.9-t*.55+side*1.3);
+    const y=y0+(y1-y0)*u+bend*corridor
+      +side*(.06+.20*u)*extent+.11*(layer===1?1:-1)*(1-extent);
+    return [w*x,h*y];
   }
 
-  function paint(now, staticFrame=false) {
-    if (!width || !height) return;
-    const p = palettes[Number(panel.dataset.scent)] || palettes[0];
-    const elapsed = now - pulseAt;
-    const surge = staticFrame ? 0 : (elapsed >= 0 && elapsed < 2750 ? Math.sin(Math.PI * elapsed / 2750) : 0);
-    const flow = staticFrame ? .68 : progress;
-    const phase = staticFrame ? 1.2 : now * .00048;
-    const spread = .68 + .27 * flow + .11 * surge;
-    const mobile = width < 600;
-    ctx.clearRect(0, 0, width, height);
-
-    const center = field(0,.64,.06,phase,spread,p,width,height);
-    const haloR = Math.min(width,height) * (.44 + .07 * surge);
-    const halo = ctx.createRadialGradient(center[0],center[1],5,center[0],center[1],haloR);
-    halo.addColorStop(0,'rgba('+p.mid+',.18)');
-    halo.addColorStop(.51,'rgba('+p.deep+',.18)');
-    halo.addColorStop(1,'rgba('+p.deep+',0)');
-    ctx.fillStyle=halo;ctx.fillRect(0,0,width,height);
-
-    const inks = [
-      ['.00','.085','.075','.00'], ['.00','.13','.12','.00'],
-      ['.00','.20','.17','.00'], ['.00','.26','.20','.00']
-    ].map(op => {
-      const g = ctx.createLinearGradient(width*.13,height*.79,width*.97,height*.11);
-      g.addColorStop(0,'rgba('+p.deep+','+op[0]+')');
-      g.addColorStop(.38,'rgba('+p.mid+','+op[1]+')');
-      g.addColorStop(.67,'rgba('+p.light+','+op[2]+')');
-      g.addColorStop(1,'rgba('+p.light+','+op[3]+')');return g;
-    });
-    ctx.lineCap='round';
-    const count = mobile ? 32 : 50, points = mobile ? 31 : 42;
-    for(let i=0;i<count;i++){
-      const s = i/(count-1)*2-1;
-      const wobble = .034 + (i % 7) * .006;
-      ctx.beginPath();
-      for(let j=0;j<=points;j++){
-        const u=j/points;
-        const [x,y]=field(s,u,wobble,phase,spread,p,width,height);
-        if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-      }
-      ctx.lineWidth=i % 11===0 ? (mobile ? 5 : 8) : (i % 5===0 ? 1.8 : .78);
-      ctx.strokeStyle=inks[i % 4];
-      ctx.stroke();
+  function paint(now,still=false){
+    if(!w||!h)return;
+    const p=palettes[Number(panel.dataset.scent)]||palettes[0];
+    const elapsed=now-burstAt;
+    const wave=still||elapsed>=3100?0:ease(clamp(elapsed/780))*(1-ease(clamp((elapsed-820)/2280)));
+    const full=still ? .85 :Math.max(ease(progress),wave);
+    const extent=.47+.61*full;
+    const t=still?1.18:now*.00036;
+    panel.style.setProperty('--diffusion',String((.25+.75*full).toFixed(3)));
+    panel.style.setProperty('--bloom-scale',String((1+.11*full).toFixed(3)));
+    ctx.clearRect(0,0,w,h);
+    for(const [x,y,a] of [[.25,.25,.24],[.79,.39,.39],[.57,.79,.27]]){
+      const rad=Math.max(w*.34,h*.38);
+      const glow=ctx.createRadialGradient(w*x,h*y,0,w*x,h*y,rad);
+      glow.addColorStop(0,'rgba('+p.mid+','+(a*(.42+.58*full))+')');
+      glow.addColorStop(.51,'rgba('+p.deep+','+(a*.65)+')');
+      glow.addColorStop(1,'rgba('+p.deep+',0)');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
     }
+    const mobile=w<650, paths=mobile?27:39, segments=mobile?28:40;
+    ctx.lineCap='round';ctx.globalCompositeOperation='screen';
+    for(let layer=0;layer<3;layer++){
+      const g=ctx.createLinearGradient(w*(layer===1?1:0),h*.79,w*(layer===1?0:1),h*.20);
+      g.addColorStop(0,'rgba('+p.deep+',.025)');
+      g.addColorStop(.27,'rgba('+p.mid+',.32)');
+      g.addColorStop(.54,'rgba('+p.light+',.35)');
+      g.addColorStop(.78,'rgba('+p.mid+',.28)');
+      g.addColorStop(1,'rgba('+p.deep+',.015)');
+      ctx.strokeStyle=g;
+      for(let j=0;j<paths;j++){
+        const side=j/(paths-1)*2-1;
+        const widthFactor=Math.sin(Math.PI*j/(paths-1));
+        ctx.globalAlpha=(.36+.44*widthFactor)*(.49+.51*full)*(layer===1?.60:1);
+        ctx.beginPath();
+        for(let i=0;i<=segments;i++){
+          const [x,y]=field(layer,side,i/segments,extent,t,p);
+          if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+        }
+        ctx.lineWidth=j%8===0?(mobile?6.6:11):j%3===0?2.1:.88;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   }
 
-  function syncScroll(){
-    const pos=panel.getBoundingClientRect();
-    const vh=innerHeight;
-    aim=clamp((vh - pos.top) / (vh + pos.height) * 1.27);
+  function sync(){
+    const r=panel.getBoundingClientRect();
+    target=clamp((innerHeight*.88-r.top)/(innerHeight*.89));
   }
   function tick(now){
-    frame=0;progress+=(aim-progress)*.10;
+    frame=0;progress+=(target-progress)*.10;
     paint(now);
-    if(visible && !motion.matches && (now < until || Math.abs(aim-progress) > .006)){
+    if(visible&&!reduce.matches&&(now-burstAt<3150||Math.abs(progress-target)>.005))
       frame=requestAnimationFrame(tick);
-    }
   }
-  function run(ms=0){
-    if (motion.matches) {paint(performance.now(),true);return;}
-    if (!visible || document.hidden) {paint(performance.now(),true);return;}
-    until=Math.max(until,performance.now()+ms);
-    if(!frame) frame=requestAnimationFrame(tick);
+  function run(){
+    if(reduce.matches||!visible||document.hidden){paint(performance.now(),true);return;}
+    if(!frame)frame=requestAnimationFrame(tick);
   }
   function resize(){
-    width=Math.round(panel.clientWidth);height=Math.round(panel.clientHeight);
-    const ratio=Math.min(devicePixelRatio || 1,1.5);
-    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    syncScroll();run();
+    w=panel.clientWidth;h=panel.clientHeight;
+    const ratio=Math.min(devicePixelRatio||1,1.4);
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);sync();run();
   }
-  function reveal(){
-    pulseAt=performance.now();run(2800);
+  function expand(){burstAt=performance.now();run();}
+  function motion(){
+    panel.dataset.motion=reduce.matches?'reduced':'full';
+    if(reduce.matches&&frame){cancelAnimationFrame(frame);frame=0;}
+    run();
   }
-  panel.addEventListener('scent-change',()=>{if(visible)reveal();else run();});
-  burst.addEventListener('click',reveal);
-  addEventListener('scroll',()=>{if(visible){syncScroll();run();}},{passive:true});
+  panel.addEventListener('scent-change',()=>visible?expand():run());
+  burst.addEventListener('click',expand);
+  addEventListener('scroll',()=>{if(visible){sync();run();}},{passive:true});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0;}
-    else if(visible){syncScroll();run();}
+    else if(visible){sync();run();}
   });
-  const updateMotion=()=>{
-    panel.dataset.motion=motion.matches?'reduced':'full';
-    if(motion.matches&&frame){cancelAnimationFrame(frame);frame=0;}
-    run();
-  };
-  if(motion.addEventListener)motion.addEventListener('change',updateMotion);else motion.addListener(updateMotion);
-  if('ResizeObserver' in window)new ResizeObserver(resize).observe(panel);
+  if(reduce.addEventListener)reduce.addEventListener('change',motion);else reduce.addListener(motion);
+  if('ResizeObserver'in window)new ResizeObserver(resize).observe(panel);
   else addEventListener('resize',resize,{passive:true});
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    if(visible){syncScroll();if(!opened&&entry.intersectionRatio>=.24){opened=true;reveal();}else run();}
-    else if(frame){cancelAnimationFrame(frame);frame=0;}
-  },{threshold:[0,.24]}).observe(panel);
+    if(visible){
+      sync();if(!opened&&entry.intersectionRatio>=.32){opened=true;expand();}else run();
+    }else if(frame){cancelAnimationFrame(frame);frame=0;}
+  },{threshold:[0,.32]}).observe(panel);
   else visible=true;
-  resize();updateMotion();
+  resize();motion();
 })();

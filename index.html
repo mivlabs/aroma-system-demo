@@ -117,30 +117,41 @@
   </div>
  </div>
 </div></section>
-<section id="fragrance" class="fragrance"><div class="wrap">
- <header class="foliohead"><p class="eyebrow">Каталог ароматов</p><p class="folio">ДИФФУЗИОННЫЕ КОМПОЗИЦИИ</p></header>
- <div class="gallery">
-  <figure id="scentArt" class="scentArt" data-scent="0" aria-label="Художественная интерпретация аромата">
-   <span class="artTop">AROMA SYSTEM<br>ЭТЮДЫ ОБ АРОМАТАХ</span>
-   <figcaption><span id="artNumber">01</span><strong id="artName">Ваниль</strong></figcaption>
-  </figure>
-  <div class="galleryText"><h2>Ноты и<br>композиции.</h2><p class="galleryLead">Выберите направление аромата. Для каждого прибора подставим нужный объём.</p>
-   <div id="scents" class="scentList" aria-label="Ароматы"></div>
-   <p id="volume" class="hint"></p><div class="galleryActions"><a class="textLink" href="#trail">Увидеть шлейф <span aria-hidden="true">↓</span></a><a class="textLink" href="#brief">К комплекту <span aria-hidden="true">↓</span></a></div>
+<section id="fragrance" class="fragrance">
+ <figure id="scentArt" class="scentArt" data-scent="0" aria-label="Художественная интерпретация аромата">
+  <div class="scentGlass" aria-hidden="true">
+   <i style="--dx:13%;--dt:.05s;--dd:2.5s;--dw:7px"></i><i style="--dx:24%;--dt:.53s;--dd:3.2s;--dw:10px"></i>
+   <i style="--dx:38%;--dt:.24s;--dd:2.9s;--dw:5px"></i><i style="--dx:51%;--dt:.80s;--dd:2.7s;--dw:8px"></i>
+   <i style="--dx:70%;--dt:.13s;--dd:3.1s;--dw:6px"></i><i style="--dx:77%;--dt:.46s;--dd:2.8s;--dw:12px"></i>
+   <i style="--dx:89%;--dt:.72s;--dd:2.4s;--dw:7px"></i><i style="--dx:94%;--dt:.98s;--dd:3.0s;--dw:5px"></i>
   </div>
- </div>
-</div></section>
+  <div class="wrap scentCover">
+   <header class="scentMast"><p class="eyebrow">Каталог ароматов</p><p class="folio">AROMA SYSTEM &nbsp; / &nbsp; ДИФФУЗИОННЫЕ КОМПОЗИЦИИ</p></header>
+   <div class="scentHeadline" aria-live="polite"><h2 id="artName">Ваниль</h2><p id="artDescriptor">Этюд · Янтарное тепло / Тёплый, сладкий</p></div>
+   <nav class="scentPager" aria-label="Перелистнуть аромат">
+    <button id="scentPrev" type="button" aria-label="Предыдущий аромат">←</button>
+    <p class="scentCount" aria-hidden="true"><span id="artNumber">01</span> / 06</p>
+    <button id="scentNext" type="button" aria-label="Следующий аромат">→</button>
+   </nav>
+  </div>
+ </figure>
+ <div id="scents" class="scentStrip" aria-label="Ароматы"></div>
+ <div class="wrap scentActions"><p id="volume" class="hint"></p><div class="galleryActions"><a class="textLink" href="#trail">Увидеть шлейф <span aria-hidden="true">↓</span></a><a class="textLink" href="#brief">К комплекту <span aria-hidden="true">↓</span></a></div></div>
+</section>
 <section id="trail" class="trail" data-scent="0" aria-labelledby="trailHeading">
- <div class="trailGlow" aria-hidden="true"></div>
+ <div class="trailGlow" aria-hidden="true"></div><div class="trailAtmosphere" aria-hidden="true"></div>
  <canvas id="trailCanvas" aria-hidden="true"></canvas>
  <div class="wrap trailFrame">
-  <header class="trailHeader"><p class="eyebrow" id="trailHeading">Шлейф аромата</p><p class="trailIndex" aria-hidden="true">01 / 03</p></header>
-  <div class="trailName"><p id="trailTitle" aria-live="polite">Ваниль</p><p id="trailSubtitle">Тёплый, сладкий</p></div>
+  <header class="trailHeader"><p class="eyebrow" id="trailHeading">Шлейф аромата</p><p class="trailIndex" aria-hidden="true">01 / 06</p></header>
+  <div class="trailName"><p id="trailTitle" aria-live="polite">Ваниль</p><p id="trailSubtitle">Янтарное тепло</p></div>
   <div class="trailControls">
    <div class="trailPicker" role="group" aria-label="Аромат шлейфа">
     <button type="button" class="trailChoice" data-scent-choice="0" aria-pressed="true" aria-label="Ваниль">Ваниль</button>
     <button type="button" class="trailChoice" data-scent-choice="1" aria-pressed="false" aria-label="Вишня">Вишня</button>
     <button type="button" class="trailChoice" data-scent-choice="2" aria-pressed="false" aria-label="Ангел">Ангел</button>
+    <button type="button" class="trailChoice" data-scent-choice="3" aria-pressed="false" aria-label="Лазурные мечты">Лазурные мечты</button>
+    <button type="button" class="trailChoice" data-scent-choice="4" aria-pressed="false" aria-label="Сосна">Сосна</button>
+    <button type="button" class="trailChoice" data-scent-choice="5" aria-pressed="false" aria-label="Зелёный чай">Зелёный чай</button>
    </div>
    <div class="trailActions"><button type="button" id="trailBurst" hidden>Раскрыть шлейф <span aria-hidden="true">↗</span></button><a href="#brief">К комплекту <span aria-hidden="true">↓</span></a></div>
   </div>
@@ -148,13 +159,13 @@
 </section>
 <section id="brief" class="brief"><div class="wrap briefGrid">
  <div class="briefCover" id="briefCover" data-scent="0">
-  <p class="eyebrow">Консультация</p><h2>Комплект для<br>вашего объекта.</h2>
+  <p class="eyebrow">Консультация</p><h2>Что увидит<br>менеджер.</h2>
   <p class="briefCopy">Выберите регион и проверьте, что увидит менеджер. Он уточнит условия монтажа и стоимость. В демо ничего не отправляется.</p>
-  <div class="briefSample"><span class="briefSampleArt" aria-hidden="true"></span><span class="briefSampleType"><small>ВЫБРАННАЯ КОМПОЗИЦИЯ</small><span id="briefScent">Ваниль</span></span></div>
+  <p class="briefScentCaption"><span class="eyebrow">Выбранная композиция</span><strong id="briefScent">Ваниль</strong></p>
  </div>
  <aside class="summary" aria-label="Комплект"><div class="ticketHead"><p class="eyebrow">AROMA SYSTEM</p><span>ПРОЕКТНЫЙ ЗАПРОС</span></div><h3>Ваш комплект</h3><label class="region">Регион объекта<select id="region"><option>Москва и область</option><option>Санкт-Петербург и область</option><option>Другой регион</option></select></label><dl id="sum" aria-live="polite"></dl><button id="review" type="button" class="btn">Посмотреть заявку</button><div id="result" class="result" hidden aria-live="polite"><strong>Такую заявку увидит менеджер:</strong><pre id="preview"></pre><button type="button" class="copyBrief" id="copyBrief" hidden>Скопировать заявку</button><span id="copyStatus" aria-live="polite"></span></div></aside>
 </div></section></main>
-<footer class="wrap sources"><div class="note"><strong>Демонстрационный прототип MIV Labs.</strong> Не является действующим магазином. Интерьерные этюды не показывают реальные объекты. Модель прибора и фильм созданы для демонстрации интерфейса.</div><div class="credits">Визуальные референсы: <a href="https://scentair.com/">ScentAir</a>, <a href="https://aromatechscent.com/pages/b2b-landing">AromaTech for Business</a> и <a href="https://diptyqueparis.com/en-de/pages/guide-diffusers-home-fragrances">Diptyque, гид по ароматизации пространств</a>.</div><details><summary>Источники характеристик</summary><ul><li><a href="https://aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-ds-150">DS‑150, спецификация</a> и <a href="https://aroma-system.com/shop?viewmode=list">каталог Aroma System</a></li><li><a href="https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300">BTX A5000</a></li><li><a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-vanil">Ваниль</a>, <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/parfyumnye-aromaty/diffuzionnyj-aromat-angel">Ангел</a> и <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/fruktovye-aromaty/diffuzionnyj-aromat-vishnya-2">Вишня</a></li></ul></details></footer>
+<footer class="wrap sources"><div class="note"><strong>Демонстрационный прототип MIV Labs.</strong> Не является действующим магазином. Интерьерные этюды не показывают реальные объекты. Модель прибора и фильм созданы для демонстрации интерфейса.</div><div class="credits">Визуальные референсы: <a href="https://scentair.com/">ScentAir</a>, <a href="https://aromatechscent.com/pages/b2b-landing">AromaTech for Business</a> и <a href="https://diptyqueparis.com/en-de/pages/guide-diffusers-home-fragrances">Diptyque, гид по ароматизации пространств</a>.</div><details><summary>Источники характеристик</summary><ul><li><a href="https://aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-ds-150">DS‑150, спецификация</a> и <a href="https://aroma-system.com/shop?viewmode=list">каталог Aroma System</a></li><li><a href="https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300">BTX A5000</a></li><li><a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-vanil">Ваниль</a>, <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/parfyumnye-aromaty/diffuzionnyj-aromat-angel">Ангел</a> и <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/fruktovye-aromaty/diffuzionnyj-aromat-vishnya-2">Вишня</a>, <a href="https://aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-lazurnye-mechty">Лазурные мечты</a>, <a href="https://aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-kozha-parfyumirovannaya">Сосна</a> и <a href="https://aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/prodovolstvennye/diffuzionnyj-aromat-zelenyj-chaj">Зелёный чай</a></li></ul></details></footer>
 <div id="selectionDock" class="selectionDock" hidden>
  <div class="wrap dockInner"><div class="dockNames"><strong>Ваш подбор</strong><span id="dockText">Бутик · DS-150 · Ваниль</span></div><a href="#brief">К комплекту <span aria-hidden="true">↓</span></a></div>
 </div>

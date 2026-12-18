@@ -3,9 +3,12 @@ const models=[
  {name:'BTX A5000',size:'До 9 000 м³ по каталогу',ml:500,dimensions:'320 × 190 × 360 мм',mount:'Автономно, на стену или к вентиляции',url:'https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300'}
 ];
 const aromas=[
- {name:'Ваниль',type:'Тёплый, сладкий'},
- {name:'Вишня',type:'Цветочный, древесный'},
- {name:'Ангел',type:'Фрукты, ваниль и карамель'}
+ {name:'Ваниль',type:'Янтарное тепло',note:'Тёплый, сладкий'},
+ {name:'Вишня',type:'Сад после дождя',note:'Цветочный, древесный'},
+ {name:'Ангел',type:'Свет на шёлке',note:'Фрукты, ваниль и карамель'},
+ {name:'Лазурные мечты',type:'Под водопадом',note:''},
+ {name:'Сосна',type:'Хвойный лес после дождя',note:'Хвойный'},
+ {name:'Зелёный чай',type:'Туман над чайным садом',note:'Зелёный чай, лёгкая древесная нота'}
 ];
 const plans={
  'Бутик':['retail','Бутик: торговый зал','A — 01'],
@@ -55,13 +58,15 @@ function render(){
  el('plan').dataset.kind=kind;
  el('plan').setAttribute('aria-label',title+'. Условная схема, не расчёт покрытия.');
  el('plan').dataset.scale=small?'small':'large';
- txt('artNumber','0'+(scent+1));txt('artName',a.name);
+ txt('artNumber','0'+(scent+1));txt('artName',a.name);txt('artDescriptor',a.note?'Этюд · '+a.type+' / '+a.note:'Этюд · '+a.type);
  el('briefCover').dataset.scent=scent;txt('briefScent',a.name);
  const trail=el('trail');
  if(trail.dataset.scent!==String(scent)){
    trail.dataset.scent=scent;
+   el('scentArt').classList.remove('arriving');
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>requestAnimationFrame(()=>el('scentArt').classList.add('arriving')));
    txt('trailTitle',a.name);txt('trailSubtitle',a.type);
-   trail.querySelector('.trailIndex').textContent='0'+(scent+1)+' / 03';
+   trail.querySelector('.trailIndex').textContent='0'+(scent+1)+' / 0'+aromas.length;
    for(const button of trail.querySelectorAll('.trailChoice')){
      button.setAttribute('aria-pressed',String(Number(button.dataset.scentChoice)===scent));
    }
@@ -134,7 +139,9 @@ let dockFrame=0;
 function dockUpdate(){
  dockFrame=0;
  const entry=el('pick').getBoundingClientRect(),end=el('brief').getBoundingClientRect();
- const hide=!(entry.top<innerHeight*.45&&end.top>innerHeight*.65);
+ const trailBox=el('trail').getBoundingClientRect();
+ const insideTrail=trailBox.top<innerHeight*.62&&trailBox.bottom>innerHeight*.38;
+ const hide=insideTrail||!(entry.top<innerHeight*.45&&end.top>innerHeight*.65);
  if(dock.hidden!==hide)dock.hidden=hide;
 }
 function dockSchedule(){if(!dockFrame)dockFrame=requestAnimationFrame(dockUpdate);}
@@ -147,3 +154,20 @@ if(navigator.clipboard&&navigator.clipboard.writeText){
    catch{txt('copyStatus','Не удалось скопировать. Текст заявки можно выделить вручную.')}
  });
 }
+
+function stepScent(direction){
+ scent=(scent+direction+aromas.length)%aromas.length;render();
+}
+el('scentPrev').addEventListener('click',()=>stepScent(-1));
+el('scentNext').addEventListener('click',()=>stepScent(1));
+let swipeStart=null;
+el('scentArt').addEventListener('pointerdown',event=>{
+ if(event.pointerType!=='touch'||event.target.closest('button,a'))return;
+ swipeStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+el('scentArt').addEventListener('pointercancel',()=>{swipeStart=null});
+el('scentArt').addEventListener('pointerup',event=>{
+ if(!swipeStart||event.pointerId!==swipeStart.id)return;
+ const x=event.clientX-swipeStart.x,y=event.clientY-swipeStart.y;swipeStart=null;
+ if(Math.abs(x)>62&&Math.abs(y)<Math.abs(x)*.57)stepScent(x<0?1:-1);
+});

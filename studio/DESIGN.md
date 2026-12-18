@@ -17,3 +17,7 @@ This is a sales concept, not a finished or commissioned site. The three interior
 3. Enter 120 m² and a 4 m ceiling: the total is 480 m³, even though the area is below 150 m². Actual sizing still needs a specialist.
 4. Choose a fragrance, change region and open the request. The preview must match all choices.
 5. Check on a narrow phone layout, without horizontal scrolling and without depending on animation.
+
+## Atmosphere pass
+
+The [Gucci Flora campaign](https://www.gucci.com/si/en_gb/st/stories/article/beauty-Flora-PierreetGilles-shoppable) and the [smoke imagery collected by Pinterest](https://guide.pinterest.com/design/cloud-of-smoke/) informed visual density and the use of translucent background layers. The [linked fog pin](https://www.pinterest.com/pin/139400550960717421/) is reference only; the rendered backgrounds are original editorial mockups, not downloaded campaign art. The six composition names come from the [Aroma System diffusion catalog](https://aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty). For example, the waterfall under «Лазурные мечты» is an illustrative association, not a quoted ingredient or a promise about scent notes.
