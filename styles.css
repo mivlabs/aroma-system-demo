@@ -439,3 +439,24 @@ main .scentHeadline h2{font-size:clamp(3.9rem,12vw,13.2rem);line-height:1;letter
 @media(prefers-reduced-motion:reduce){.scentArt.arriving:before,.scentArt[data-scent="3"].arriving .scentGlass i{animation:none}}
 
 #briefScent{color:#f6eed5}
+/* Quiet labels, not tracked, uppercase section stamps. Keep the approved hero unchanged. */
+main .eyebrow{font-family:Golos,Arial,sans-serif;font-size:clamp(.84rem,1.05vw,1.03rem);letter-spacing:0;text-transform:none;font-weight:500;line-height:1.4}
+main .folio,main .venueSerial,main .venueImageLabel,main .devicePlateHeader,main .deviceTag,main .ticketHead span,main .planTop,main .planBottom{
+ font-family:Golos,Arial,sans-serif;letter-spacing:0;text-transform:none;font-weight:500;font-size:.73rem
+}
+main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{color:inherit}
+.trailHeader #trailHeading{font-family:Prata,Georgia,serif;font-size:clamp(1.11rem,1.65vw,1.62rem);font-weight:400;letter-spacing:-.025em;color:#f6f0e2}
+.trailHeader,.trailControls{border-color:#f6f0e281}
+.trailIndex,.scentPager .scentCount{font-family:Golos,Arial,sans-serif;letter-spacing:.015em}
+.trail #trailFront{z-index:3;pointer-events:none;mask-image:linear-gradient(180deg,transparent 0%,black 11% 83%,#0007 90%,transparent 99%)}
+.trail #trailCanvas{pointer-events:none}
+@media(max-width:600px){
+ main .folio,main .venueSerial,main .venueImageLabel,main .devicePlateHeader,main .deviceTag,main .ticketHead span,main .planTop,main .planBottom{font-size:.65rem}
+}
+.scentGlass i{width:calc(var(--dw) * 1.65);height:calc(var(--dw) * 2.65);border-radius:68% 63% 70% 73% / 78% 65% 60% 56%;background:radial-gradient(ellipse at 29% 21%,#fff 0%,#fffff8ee 7%,#e0fffc3b 15%,transparent 34%),radial-gradient(ellipse at 73% 80%,#eefff7d9,transparent 58%),linear-gradient(142deg,#fff9e70a,#83bec23d 63%,#091e2790);box-shadow:inset -1px -1px 2px #e6fffb83,inset 1px 1px 2px #f6fff37a,1px 5px 5px #06141b74;backdrop-filter:blur(.85px)}
+.scentGlass i:after{content:"";position:absolute;bottom:57%;left:44%;width:1px;height:20px;background:linear-gradient(0deg,#ddffff89,transparent);transform:translateY(-46%)}
+.scentArt[data-scent="4"]:before,.scentArt[data-scent="3"]:before{background-image:linear-gradient(180deg,#07100872,transparent 27%,transparent 51%,#080b09b8 100%),var(--art);background-position:56% 48%}
+.scentStrip .choice[data-key="3"]{--plate:url('waterfall-card.webp')}
+.scentStrip .choice[data-key="4"]{--plate:url('pine-card.webp')}
+.trail[data-scent="3"]:before,.trail[data-scent="4"]:before{opacity:calc(.58 - var(--diffusion)*.19)}
+.trail[data-scent="3"] #trailCanvas,.trail[data-scent="4"] #trailCanvas{opacity:.79}

@@ -3,6 +3,12 @@
   const canvas=document.getElementById('trailCanvas');
   const burst=document.getElementById('trailBurst');
   const ctx=canvas.getContext('2d');
+  const frontCanvas=document.getElementById('trailFront');
+  const front=frontCanvas.getContext('2d');
+  const title=document.getElementById('trailTitle');
+  const vapor=new Image();
+  vapor.src='trail-vapor.webp';
+  let crossing={x:170,y:480};
   if(!ctx){burst.hidden=true;return;}
   burst.hidden=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,6 +36,72 @@
     const y=y0+(y1-y0)*u+bend*corridor
       +side*(.06+.20*u)*extent+.11*(layer===1?1:-1)*(1-extent);
     return [w*x,h*y];
+  }
+
+  function measureTitle(){
+    const panelBox=panel.getBoundingClientRect();
+    const range=document.createRange();range.selectNodeContents(title);
+    const text=range.getBoundingClientRect();
+    crossing={
+      x:Math.min(panelBox.width*.43,text.left-panelBox.left+text.width*.39),
+      y:Math.min(panelBox.height*.81,text.top-panelBox.top+text.height*.62)
+    };
+  }
+
+  function paintFront(p,full,t){
+    if(!front)return;
+    const {x,y}=crossing;
+    const offset=Math.sin(t*.8)*h*.013;
+    const width=Math.min(w,h)*(.038+.075*full);
+    front.clearRect(0,0,w,h);
+    front.lineCap='round';
+    const mist=front.createLinearGradient(0,h*.95,w,h*.15);
+    mist.addColorStop(0,'rgba('+p.mid+',0)');
+    mist.addColorStop(.21,'rgba('+p.light+',.63)');
+    mist.addColorStop(.48,'rgba('+p.mid+',.46)');
+    mist.addColorStop(.77,'rgba('+p.light+',.54)');
+    mist.addColorStop(1,'rgba('+p.mid+',.025)');
+    function path(d){
+      front.beginPath();
+      front.moveTo(-w*.1,y+h*.12+d+offset);
+      front.bezierCurveTo(w*.02,y+h*.22+d,x-w*.09,y+h*.09+d,x,y+d+offset);
+      front.bezierCurveTo(x+w*.14,y-h*.15+d,w*.79,h*.76+d,w*1.12,h*(.12+(1-full)*.28)+d);
+    }
+    function second(d){
+      front.beginPath();
+      front.moveTo(w*.32,h*1.08+d);
+      front.bezierCurveTo(w*.42,h*.79+d,w*.57,h*.88+d,w*.665,h*.72+d);
+      front.bezierCurveTo(w*.77,h*.53+d,w*.91,h*.39+d,w*1.19,h*.48+d);
+    }
+    front.strokeStyle=mist;
+    for(let i=7;i>=1;i--){
+      const k=i/7;
+      front.lineWidth=width*k;
+      front.globalAlpha=(.15-k*.10)*(.28+.72*full);
+      path((i-3)*2.1);front.stroke();
+      front.globalAlpha*=.67;second((i-4)*2);front.stroke();
+    }
+    if(vapor.complete&&vapor.naturalWidth){
+      front.globalCompositeOperation='source-atop';
+      front.globalAlpha=.52;
+      front.drawImage(vapor,-w*.025,0,w*1.05,h);
+      front.globalCompositeOperation='source-over';
+    }
+    const crossingShade=front.createLinearGradient(w*.015,y+h*.09,w*.62,y-h*.13);
+    crossingShade.addColorStop(0,'rgba('+p.deep+',0)');
+    crossingShade.addColorStop(.24,'rgba('+p.deep+',.48)');
+    crossingShade.addColorStop(.44,'rgba('+p.mid+',.45)');
+    crossingShade.addColorStop(1,'rgba('+p.mid+',0)');
+    front.strokeStyle=crossingShade;
+    front.globalAlpha=.44+.26*full;front.lineWidth=width*.38;path(2);front.stroke();
+    front.strokeStyle=mist;
+    for(let i=0;i<8;i++){
+      front.lineWidth=i%3?.86:1.55;
+      front.globalAlpha=(.14+i*.014)*(.44+.56*full);
+      path((i-4)*width*.059);front.stroke();
+      if(i%2===0){second((i-4)*width*.054);front.stroke();}
+    }
+    front.globalAlpha=1;
   }
 
   function paint(now,still=false){
@@ -75,6 +147,7 @@
       }
     }
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    paintFront(p,full,t);
   }
 
   function sync(){
@@ -95,7 +168,9 @@
     w=panel.clientWidth;h=panel.clientHeight;
     const ratio=Math.min(devicePixelRatio||1,1.4);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    ctx.setTransform(ratio,0,0,ratio,0,0);sync();run();
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    if(front){frontCanvas.width=canvas.width;frontCanvas.height=canvas.height;front.setTransform(ratio,0,0,ratio,0,0);}
+    measureTitle();sync();run();
   }
   function expand(){burstAt=performance.now();run();}
   function motion(){
@@ -103,7 +178,11 @@
     if(reduce.matches&&frame){cancelAnimationFrame(frame);frame=0;}
     run();
   }
-  panel.addEventListener('scent-change',()=>visible?expand():run());
+  panel.addEventListener('scent-change',()=>requestAnimationFrame(()=>{
+    measureTitle();if(visible)expand();else run();
+  }));
+  vapor.addEventListener('load',run);
+  if(document.fonts)document.fonts.ready.then(()=>{measureTitle();run();});
   burst.addEventListener('click',expand);
   addEventListener('scroll',()=>{if(visible){sync();run();}},{passive:true});
   document.addEventListener('visibilitychange',()=>{
