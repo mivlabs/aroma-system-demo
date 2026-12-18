@@ -46,6 +46,17 @@ function render(){
  el('plan').setAttribute('aria-label',title+'. Условная схема, не расчёт покрытия.');
  el('plan').dataset.scale=small?'small':'large';
  txt('artNumber','0'+(scent+1));txt('artName',a.name);
+ const trail=el('trail');
+ if(trail.dataset.scent!==String(scent)){
+   trail.dataset.scent=scent;
+   txt('trailTitle',a.name);txt('trailSubtitle',a.type);
+   trail.querySelector('.trailIndex').textContent='0'+(scent+1)+' / 03';
+   for(const button of trail.querySelectorAll('.trailChoice')){
+     button.setAttribute('aria-pressed',String(Number(button.dataset.scentChoice)===scent));
+   }
+   trail.dispatchEvent(new Event('scent-change'));
+ }
+
  txt('volume',m.name+' · запрос на '+m.ml+' мл. Наличие фасовки уточнит менеджер.');
  const specRows=[['Габариты',m.dimensions],['Монтаж',m.mount],['Ёмкость',m.ml+' мл']];
  const productLink=node('a','Характеристики в каталоге','sourceLink');
@@ -87,3 +98,7 @@ for(const button of document.querySelectorAll('.scene'))button.addEventListener(
  el('pick').scrollIntoView();el('room').focus({preventScroll:true});
 });
 render();
+
+for(const button of document.querySelectorAll('.trailChoice')){
+ button.addEventListener('click',()=>{scent=Number(button.dataset.scentChoice);render()});
+}
