@@ -92,11 +92,24 @@ el('review').addEventListener('click',()=>{
  review=!review;render();
  if(review)el('result').scrollIntoView({block:'nearest'});
 });
-for(const button of document.querySelectorAll('.scene'))button.addEventListener('click',()=>{
+const venueEditorial={
+ retail:{number:'01',title:'Бутик',cta:'Подобрать для бутика',prompt:'До 150 м²: начнём с одной торговой зоны. Точный расчёт зависит от высоты потолка и вентиляции.'},
+ hotel:{number:'02',title:'Отель',cta:'Подобрать для отеля',prompt:'Просторное лобби: для выбора прибора особенно важны объём помещения и схема вентиляции.'},
+ dining:{number:'03',title:'Ресторан',cta:'Подобрать для ресторана',prompt:'Начнём с отдельного зала. Площадь и режим вентиляции помогут уточнить расчёт.'}
+};
+const venueButtons=[...document.querySelectorAll('.scene')];
+let shownVenue=venueButtons[0];
+function selectVenue(button){
+ shownVenue=button;
+ const entry=venueEditorial[button.dataset.venue];
+ el('venueArt').dataset.venue=button.dataset.venue;
+ txt('venueNumber',entry.number+' / 03');txt('venueTitle',entry.title);txt('venuePrompt',entry.prompt);
+ el('venueCta').firstChild.nodeValue=entry.cta+' ';
  el('room').value=button.dataset.room;el('area').value=button.dataset.area;
  model=button.dataset.area==='small'?0:1;render();
- el('pick').scrollIntoView();el('room').focus({preventScroll:true});
-});
+}
+for(const button of venueButtons)button.addEventListener('click',()=>selectVenue(button));
+el('venueCta').addEventListener('click',()=>selectVenue(shownVenue));
 render();
 
 for(const button of document.querySelectorAll('.trailChoice')){
