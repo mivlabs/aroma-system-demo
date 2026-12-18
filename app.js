@@ -19,155 +19,148 @@ const plans={
 };
 const el=id=>document.getElementById(id);
 const txt=(id,value)=>{el(id).textContent=value};
-let model=0,scent=0,review=false;
+const num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+let manual=null,scent=0,review=false,zone='entry',projectZone=null;
+const zones={
+ entry:['Входная группа','Первое впечатление','Открывающиеся двери меняют движение воздуха. На схеме отмечаем входную группу и проверяем, где аромат будет ощущаться стабильно.'],
+ desk:['Стойка регистрации','Гость останавливается','У стойки гость проводит больше времени, чем у входа. Здесь важны ненавязчивая интенсивность и расстояние до рабочего места сотрудников.'],
+ lounge:['Лаунж','Гость остаётся дольше','В лаунже нужна отдельная настройка: постоянный поток воздуха и длительное пребывание меняют то, как воспринимается композиция.']
+};
 function node(tag,text,cls){
- const n=document.createElement(tag); n.textContent=text;
+ const n=document.createElement(tag);n.textContent=text;
  if(cls)n.className=cls;
  return n;
 }
-function choice(index,current,title,detail,annotation){
- const button=node('button','', 'choice');
- button.type='button';button.dataset.key=index;
- button.setAttribute('aria-pressed',String(index===current));
- const indexEl=node('span','0'+(index+1),'index');indexEl.setAttribute('aria-hidden','true');
+function makeChoice(index,active,label,detail,note){
+ const b=node('button','', 'choice');
+ b.type='button';b.dataset.key=index;b.setAttribute('aria-pressed',String(active));
  const copy=node('span','','choiceCopy');
- copy.append(node('strong',title),node('small',detail));
- if(annotation)copy.append(node('span',annotation,'annotation'));
- const mark=node('span',index===current?'✓':'↗','mark');mark.setAttribute('aria-hidden','true');
- button.append(indexEl,copy,mark);
- return button;
+ copy.append(node('strong',label),node('small',detail));
+ if(note)copy.append(node('span',note,'annotation'));
+ const mark=node('span',active?'✓':'','mark');mark.setAttribute('aria-hidden','true');
+ b.append(copy,mark);
+ return b;
 }
-function dimensions(){
- const a=el('areaExact'),h=el('ceiling');
- return a.validity.valid&&h.validity.valid&&a.valueAsNumber>0&&h.valueAsNumber>0
-   ? {area:a.valueAsNumber,height:h.valueAsNumber,volume:a.valueAsNumber*h.valueAsNumber}:null;
+function readMeasure(id){
+ const field=el(id);
+ if(field.validity.badInput || !field.validity.valid)return NaN;
+ return field.value===''?null:field.valueAsNumber;
 }
-const num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+function rowsTo(container,rows){
+ container.replaceChildren(...rows.map(([key,value])=>{
+   const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
+ }));
+}
+function paintScent(){
+ const art=el('scentArt'),a=aromas[scent],changed=art.dataset.scent!==String(scent);
+ if(changed){
+   art.dataset.scent=scent;
+   art.classList.remove('arriving');
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     requestAnimationFrame(()=>requestAnimationFrame(()=>art.classList.add('arriving')));
+ }
+ if(el('trailTitle').textContent!==a.name)txt('trailTitle',a.name);
+ txt('artDescriptor',a.note||'Образ свежести и прохладного воздуха');
+ if(changed)art.dispatchEvent(new Event('scent-change'));
+ for(const b of el('scents').querySelectorAll('button')){
+   const active=Number(b.dataset.key)===scent;b.setAttribute('aria-pressed',String(active));b.querySelector('.mark').textContent=active?'✓':'';
+ }
+}
 function render(){
- const dims=dimensions(),room=el('room').value;
- const small=dims?dims.area<=150:el('area').value==='small';
- const rec=dims?(small&&dims.volume<=450?0:1):small?0:1;
- txt('actualVolume',dims?'Объём: '+num.format(dims.volume)+' м³. Пока без поправки на вентиляцию.':'Укажите оба значения для расчёта объёма.');
- const m=models[model],a=aromas[scent],area=dims?num.format(dims.area)+' м²':small?'до 150 м²':'больше 150 м²';
- el('devices').replaceChildren(...models.map((item,i)=>choice(i,model,item.name,item.size+' · '+item.ml+' мл',i===rec&&(!dims||dims.volume<=9000)?'Кандидат на проверку':'')));
- el('scents').replaceChildren(...aromas.map((item,i)=>choice(i,scent,item.name,item.type)));
- el('scentArt').dataset.scent=scent;
- const [kind,title,number]=plans[room];
- txt('planRoom',room);txt('planScale',number);txt('planTitle',title);txt('planArea','· '+area);
- txt('dockText',room+' · '+m.name+' · '+a.name);
+ const area=readMeasure('areaExact'),height=readMeasure('ceiling'),areaBand=el('area').value;
+ const {candidate,effectiveModel,status,volume}=AromaSizing.resolve({areaBand,area,height,manualModel:manual});
+ const m=effectiveModel===null?null:models[effectiveModel];
+ const room=el('room').value;
+ const formatArea=Number.isFinite(area)?num.format(area)+' м²':areaBand==='small'?'до 150 м²':areaBand==='large'?'больше 150 м²':'';
+ const [kind,diagram,number]=plans[room]||plans['Другое'];
+ txt('actualVolume',volume===null?'Нужны площадь и высота, чтобы посчитать объём.':'Объём зоны: '+num.format(volume)+' м³.');
  el('plan').dataset.kind=kind;
- el('plan').setAttribute('aria-label',title+'. Условная схема, не расчёт покрытия.');
- el('plan').dataset.scale=small?'small':'large';
- txt('artNumber','0'+(scent+1));txt('artName',a.name);txt('artDescriptor',a.note?'Этюд · '+a.type+' / '+a.note:'Этюд · '+a.type);
- el('briefCover').dataset.scent=scent;txt('briefScent',a.name);
- const trail=el('trail');
- if(trail.dataset.scent!==String(scent)){
-   trail.dataset.scent=scent;
-   el('scentArt').classList.remove('arriving');
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>requestAnimationFrame(()=>el('scentArt').classList.add('arriving')));
-   txt('trailTitle',a.name);txt('trailSubtitle',a.type);
-   trail.querySelector('.trailIndex').textContent='0'+(scent+1)+' / 0'+aromas.length;
-   for(const button of trail.querySelectorAll('.trailChoice')){
-     button.setAttribute('aria-pressed',String(Number(button.dataset.scentChoice)===scent));
-   }
-   trail.dispatchEvent(new Event('scent-change'));
- }
-
- txt('volume',m.name+' · запрос на '+m.ml+' мл. Наличие фасовки уточнит менеджер.');
- const specRows=[['Габариты',m.dimensions],['Монтаж',m.mount],['Ёмкость',m.ml+' мл']];
- const productLink=node('a','Характеристики в каталоге','sourceLink');
- productLink.href=m.url;productLink.target='_blank';productLink.rel='noopener';
- el('specs').replaceChildren(...specRows.map(([key,value])=>{
-   const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
+ el('plan').dataset.scale=(volume!==null?volume<=450:areaBand==='small')?'small':'large';
+ el('plan').setAttribute('aria-label',(room?diagram:'Общая схема')+'. Не расчёт покрытия.');
+ txt('planTitle',room?diagram:'План помещения');txt('planScale',room?number:'—');txt('planRoom',room||'Тип не выбран');txt('planArea',formatArea?'· '+formatArea:'');
+ const instructions={
+  'need-dimensions':'Без площади и высоты модель не назначаем. Можно сохранить запрос без оборудования.',
+  'outside-catalog':'Эта зона больше паспортного максимума обеих моделей. Нужен отдельный расчёт по зонам.',
+  'manual-ineligible':'Выбранную модель не включаем: она ниже известных параметров помещения.',
+  candidate:'Кандидат по объёму, не готовое решение. Вентиляцию и монтаж нужно проверить.',
+  preference:'Модель указана как пожелание. Покрытие и монтаж нужно проверить.'
+ };
+ const note=el('coverageNote');note.dataset.status=status;note.textContent=instructions[status];
+ el('devices').replaceChildren(...models.map((model,i)=>{
+   const tooSmall=status==='outside-catalog'||(i===0&&(candidate===1||(volume===null&&areaBand==='large')));
+   const annotation=tooSmall?'Мала для указанной зоны':candidate===i?'Кандидат по объёму':null;
+   const b=makeChoice(i,i===effectiveModel,model.name,model.size+' · '+model.ml+' мл',annotation);
+   b.disabled=tooSmall;
+   return b;
  }));
- const source=document.createElement('div'),sourceValue=document.createElement('dd');
- sourceValue.append(productLink);source.append(node('dt','Источник'),sourceValue);el('specs').append(source);
- txt('coverageNote',dims&&dims.volume>9000?'Объём выше указанного предела обеих моделей. Нужен отдельный расчёт.':rec===1&&model===0?'DS-150 подходит для отдельной зоны в пределах паспортного покрытия, не для всего объекта.':'Паспортное покрытие не заменяет расчёт: важны высота потолка, зонирование и вентиляция.');
- const rows=[['Регион',el('region').value],['Объект',room+', '+area],['Оборудование',m.name],['Композиция',a.name+' · запрос на '+m.ml+' мл']];
- if(dims)rows.splice(2,0,['Объём',num.format(dims.volume)+' м³, потолок '+num.format(dims.height)+' м']);
- el('sum').replaceChildren(...rows.map(([key,value])=>{
-   const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
- }));
- txt('preview',rows.map(([key,value])=>key+': '+value).join('\n')+'\nПроверить покрытие, наличие фасовки и стоимость комплекта.');
+ el('clearModel').hidden=manual===null;
+ const specs=el('specs');specs.hidden=!m;
+ if(m){
+   rowsTo(specs,[['Габариты',m.dimensions],['Монтаж',m.mount],['Ёмкость',m.ml+' мл']]);
+   const row=document.createElement('div'),detail=document.createElement('dd');
+   const a=node('a','Технические данные','sourceLink');a.href=m.url;a.target='_blank';a.rel='noopener';detail.append(a);
+   row.append(node('dt','Источник'),detail);specs.append(row);
+ }else specs.replaceChildren();
+ const a=aromas[scent];
+ txt('volume','Выбранный аромат: '+a.name+'.');
+ const rows=[['Регион',el('region').value||'Не указан'],['Объект',[room,formatArea].filter(Boolean).join(', ')||'Не указан']];
+ if(projectZone && room==='Отель')rows.push(['Зона',projectZone]);
+ if(volume!==null)rows.push(['Объём',num.format(volume)+' м³, потолок '+num.format(height)+' м']);
+ rows.push(m?['Оборудование',m.name+(status==='preference'?' · пожелание, требует проверки':' · кандидат, требует проверки')]:['Подбор','Нужен расчёт специалиста']);
+ rows.push(['Композиция',a.name]);
+ rowsTo(el('sum'),rows);
+ txt('preview',rows.map(([k,v])=>k+': '+v).join('\n')+'\nЗадача: проверить зонирование, вентиляцию и способ установки, затем предложить оборудование и фасовку.');
  el('result').hidden=!review;
- txt('review',review?'Скрыть заявку':'Посмотреть заявку');
- el('review').setAttribute('aria-expanded',String(review));
- el('review').setAttribute('aria-controls','result');
- for(const button of document.querySelectorAll('.scene')){
-   button.setAttribute('aria-pressed',String(button.dataset.room===room&&button.dataset.area===el('area').value));
- }
+ txt('review',review?'Скрыть запрос':'Посмотреть запрос');el('review').setAttribute('aria-expanded',String(review));el('review').setAttribute('aria-controls','result');
+ paintScent();
 }
-for(const id of ['devices','scents'])el(id).addEventListener('click',e=>{
- const item=e.target.closest('button[data-key]');if(!item)return;
- const key=Number(item.dataset.key);if(id==='devices')model=key;else scent=key;
- render();el(id).querySelector('button[data-key="'+key+'"]').focus({preventScroll:true});
+el('scents').replaceChildren(...aromas.map((a,i)=>makeChoice(i,i===scent,a.name,a.type)));
+el('devices').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-key]');if(!b||b.disabled)return;
+ manual=Number(b.dataset.key);render();el('devices').querySelector('button[data-key="'+manual+'"]')?.focus({preventScroll:true});
 });
+el('scents').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-key]');if(!b)return;
+ const box=el('trailTitle').getBoundingClientRect();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(box.top<0||box.bottom>innerHeight)el('scentArt').scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+ scent=Number(b.dataset.key);render();
+});
+el('clearModel').addEventListener('click',()=>{manual=null;render();el('devices').querySelector('button:not([disabled])')?.focus({preventScroll:true});});
 for(const id of ['areaExact','ceiling'])el(id).addEventListener('input',render);
-el('area').addEventListener('change',()=>{el('areaExact').value='';el('ceiling').value='';model=el('area').value==='small'?0:1;render()});
-el('room').addEventListener('change',render);
+el('area').addEventListener('change',()=>{el('areaExact').value='';el('ceiling').value='';manual=null;render();});
+el('room').addEventListener('change',()=>{manual=null;projectZone=null;render();});
 el('region').addEventListener('change',render);
 el('review').addEventListener('click',()=>{
- review=!review;render();
- if(review)el('result').scrollIntoView({block:'nearest'});
+ review=!review;render();if(review)el('result').scrollIntoView({block:'nearest'});
 });
-const venueEditorial={
- retail:{number:'01',title:'Бутик',cta:'Подобрать для бутика',prompt:'До 150 м²: начнём с одной торговой зоны. Точный расчёт зависит от высоты потолка и вентиляции.'},
- hotel:{number:'02',title:'Отель',cta:'Подобрать для отеля',prompt:'Просторное лобби: для выбора прибора особенно важны объём помещения и схема вентиляции.'},
- dining:{number:'03',title:'Ресторан',cta:'Подобрать для ресторана',prompt:'Начнём с отдельного зала. Площадь и режим вентиляции помогут уточнить расчёт.'}
-};
-const venueButtons=[...document.querySelectorAll('.scene')];
-let shownVenue=venueButtons[0];
-function selectVenue(button){
- shownVenue=button;
- const entry=venueEditorial[button.dataset.venue];
- el('venueArt').dataset.venue=button.dataset.venue;
- txt('venueNumber',entry.number+' / 03');txt('venueTitle',entry.title);txt('venuePrompt',entry.prompt);
- el('venueCta').firstChild.nodeValue=entry.cta+' ';
- el('room').value=button.dataset.room;el('area').value=button.dataset.area;el('areaExact').value='';el('ceiling').value='';
- model=button.dataset.area==='small'?0:1;render();
-}
-for(const button of venueButtons)button.addEventListener('click',()=>selectVenue(button));
-el('venueCta').addEventListener('click',()=>selectVenue(shownVenue));
-render();
-
-for(const button of document.querySelectorAll('.trailChoice')){
- button.addEventListener('click',()=>{scent=Number(button.dataset.scentChoice);render()});
-}
-
-const dock=el('selectionDock');
-let dockFrame=0;
-function dockUpdate(){
- dockFrame=0;
- const entry=el('pick').getBoundingClientRect(),end=el('brief').getBoundingClientRect();
- const trailBox=el('trail').getBoundingClientRect();
- const insideTrail=trailBox.top<innerHeight*.62&&trailBox.bottom>innerHeight*.38;
- const hide=insideTrail||!(entry.top<innerHeight*.45&&end.top>innerHeight*.65);
- if(dock.hidden!==hide)dock.hidden=hide;
-}
-function dockSchedule(){if(!dockFrame)dockFrame=requestAnimationFrame(dockUpdate);}
-addEventListener('scroll',dockSchedule,{passive:true});addEventListener('resize',dockSchedule,{passive:true});dockSchedule();
-if(navigator.clipboard&&navigator.clipboard.writeText){
- const button=el('copyBrief');
- button.hidden=false;
- button.addEventListener('click',async()=>{
-   try{await navigator.clipboard.writeText(el('preview').textContent);txt('copyStatus','Заявка скопирована.')}
-   catch{txt('copyStatus','Не удалось скопировать. Текст заявки можно выделить вручную.')}
+for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener('click',()=>{
+ zone=b.dataset.zone;
+ for(const other of document.querySelectorAll('.caseTabs button'))other.setAttribute('aria-pressed',String(other===b));
+ txt('zoneTitle',zones[zone][1]);txt('zoneText',zones[zone][2]);document.querySelector('.caseArt').dataset.zone=zone;
+});
+el('useZone').addEventListener('click',()=>{
+ const nextZone=zones[zone][0];
+ if(el('room').value!=='Отель'||projectZone!==nextZone){el('area').value='';el('areaExact').value='';el('ceiling').value='';manual=null;}
+ el('room').value='Отель';projectZone=nextZone;render();
+});
+if(navigator.clipboard?.writeText){
+ const b=el('copyBrief');
+ b.hidden=false;
+ b.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(el('preview').textContent);txt('copyStatus','Запрос скопирован.');}
+   catch{txt('copyStatus','Не удалось скопировать. Текст можно выделить вручную.');}
  });
 }
-
-function stepScent(direction){
- scent=(scent+direction+aromas.length)%aromas.length;render();
-}
+function stepScent(direction){scent=(scent+direction+aromas.length)%aromas.length;render();}
 el('scentPrev').addEventListener('click',()=>stepScent(-1));
 el('scentNext').addEventListener('click',()=>stepScent(1));
-let swipeStart=null;
-el('scentArt').addEventListener('pointerdown',event=>{
- if(event.pointerType!=='touch'||event.target.closest('button,a'))return;
- swipeStart={id:event.pointerId,x:event.clientX,y:event.clientY};
-});
-el('scentArt').addEventListener('pointercancel',()=>{swipeStart=null});
-el('scentArt').addEventListener('pointerup',event=>{
- if(!swipeStart||event.pointerId!==swipeStart.id)return;
- const x=event.clientX-swipeStart.x,y=event.clientY-swipeStart.y;swipeStart=null;
+let swipe=null;
+el('scentArt').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button,a'))swipe={id:e.pointerId,x:e.clientX,y:e.clientY};});
+el('scentArt').addEventListener('pointercancel',()=>{swipe=null;});
+el('scentArt').addEventListener('pointerup',e=>{
+ if(!swipe||e.pointerId!==swipe.id)return;
+ const x=e.clientX-swipe.x,y=e.clientY-swipe.y;swipe=null;
  if(Math.abs(x)>62&&Math.abs(y)<Math.abs(x)*.57)stepScent(x<0?1:-1);
 });
+render();

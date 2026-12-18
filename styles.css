@@ -462,3 +462,114 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .scentStrip .choice[data-key="2"]{--plate:url("angel-card.webp")}
 .scentStrip .choice[data-key="5"]{--plate:url("tea-card.webp")}
 @media(prefers-reduced-motion:reduce){.scentArt.arriving:before,.scentArt[data-scent="3"].arriving .scentGlass{animation:none}}
+
+/* V2: one continuous editorial journey; photographic surfaces only where they carry meaning. */
+.heroActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px}
+.hero .heroActions .gold{color:#1b2219;background:#efead4;border-color:#efead4;min-height:49px;box-shadow:none}
+.heroSecondary{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#f0ebdc;font-size:.81rem;text-underline-offset:5px}
+.caseScene{color:#292820;background:#e8e1d3;padding:clamp(34px,7vw,100px) 0}
+.caseWrap{display:grid;gap:clamp(18px,2.4vw,36px)}
+.caseMast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #6f5f4b77;padding-top:12px;color:#514638;font-size:.78rem}
+.caseMast p,.scentMast p{margin:0}
+.caseLead{display:grid;align-items:end;grid-template-columns:1.55fr 1fr;gap:clamp(22px,6vw,112px)}
+.caseLead h2,.requestIntro h2{color:inherit;font-size:clamp(2.75rem,6.6vw,7.65rem);line-height:.98;margin:0;letter-spacing:-.062em}
+.caseLead p,.requestIntro>p:not(.projectKicker){color:#4b4033;line-height:1.65;max-width:37ch;margin:0 0 .28rem;font-size:clamp(.95rem,1.3vw,1.12rem)}
+.caseArt{margin:0;position:relative;overflow:hidden;background:#584536;isolation:isolate}
+.caseArt img{display:block;width:100%;height:clamp(355px,51vw,650px);object-fit:cover;object-position:50% 59%;transition:object-position .75s cubic-bezier(.18,.68,.22,1)}
+.caseArt figcaption{position:absolute;bottom:0;right:0;color:#faeee1;background:#29251edb;padding:8px 13px;font-size:.69rem}
+.caseArt[data-zone="desk"] img{object-position:50% 42%}
+.caseArt[data-zone="lounge"] img{object-position:50% 72%}
+.caseControls{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,77px);align-items:start}
+.caseTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #796b584d;border-bottom:1px solid #796b584d}
+.caseTabs button{display:flex;gap:.55rem;align-items:center;min-height:54px;padding:9px 5px;background:none;border:0;border-bottom:2px solid transparent;text-align:left;color:#3b3024;cursor:pointer;font:inherit}
+.caseTabs button span{font-size:.68rem;color:#754639;font-variant-numeric:tabular-nums}
+.caseTabs button[aria-pressed=true]{border-bottom-color:#75382e;color:#6b3027;font-weight:650}
+.caseReading h3{margin:0 0 7px;font-size:clamp(1.25rem,2.5vw,2.3rem);line-height:1.04}
+.caseReading p{margin:0;color:#4b4033;font-size:.93rem;line-height:1.55;max-width:57ch}
+.caseNext{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;border-top:1px solid #796b584d;padding-top:11px}
+.caseNext .textLink{margin:0;color:#66362a}
+.fragrance{position:relative}
+.chapterAnchor{position:absolute;top:0;left:0;width:1px;height:1px}
+.fragrance .scentArt{min-height:0;aspect-ratio:auto;background:#182119}
+.fragrance .scentArt:before{z-index:-3}
+.fragrance .scentArt:after{display:none}
+.fragrance .scentGlass{z-index:-2}
+.fragrance #trailCanvas{z-index:-1}
+.fragrance #trailFront{z-index:2}
+.fragrance .scentCover{min-height:clamp(496px,78svh,810px)}
+.fragrance .scentMast,.fragrance .scentStageActions{position:relative;z-index:3}
+.fragrance #trailTitle{font-size:clamp(2.75rem,9.3vw,10rem);line-height:1.02;max-width:100%}
+.fragrance .scentArt[data-scent="3"] #trailTitle,.fragrance .scentArt[data-scent="5"] #trailTitle{font-size:clamp(2.35rem,8vw,9rem)}
+.scentStageActions{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #f6f0e27a;padding-top:10px}
+.scentStageActions #trailBurst{background:#12150f88;border:1px solid #e8dfc7a6;color:#f7f0dc;min-height:44px;padding:0 15px;border-radius:0;font:inherit;font-size:.83rem;cursor:pointer}
+.scentStageActions #trailBurst:hover{background:#24291b}
+.scentStageActions .scentPager{margin:0;border:0;padding:0}
+.fragrance .scentStrip .choice{grid-template-columns:minmax(0,1fr);padding:11px clamp(8px,1.6vw,24px);min-height:clamp(104px,9vw,153px)}
+.fragrance .scentStrip .choice small{display:none}
+.fragrance .scentStrip .choice strong{font-size:clamp(1.1rem,1.75vw,2rem);line-height:1.13;color:#fff4df;overflow-wrap:normal}
+.fragrance .scentStrip .choice[aria-pressed=true]{border-bottom-color:#f0e4bc}
+.fragrance .scentActions .hint{color:#eee4ce}
+.fragrance .scentActions .textLink{color:#f3e5be}
+.equipment{background:#e8e1d3}
+.equipmentGrid{align-items:start}
+.equipment .blueprint{position:sticky;top:26px}
+.equipment .spec h2{margin:.16em 0}
+.specIntro{margin:.65em 0 1.05em;max-width:42ch;color:#4d4136}
+.projectKicker{font-size:.76rem;font-weight:600;letter-spacing:0;margin:0}
+.sizingNote{border-left:2px solid #68583d;padding:8px 12px;color:#41392d;font-size:.85rem;line-height:1.45;margin:12px 0}
+.sizingNote[data-status="outside-catalog"],.sizingNote[data-status="manual-ineligible"]{border-color:#9c4a34;color:#702f23}
+.deviceList .choice{grid-template-columns:minmax(0,1fr) 22px}
+.deviceList .choice:disabled{opacity:.68;cursor:not-allowed;background:#ded7c9}
+.deviceList .choice:disabled:hover{transform:none}
+.clearModel,.compactDevice button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px;color:#4c3a2b;cursor:pointer;font:inherit;font-size:.82rem}
+.compactDevice{margin:20px 0 10px;border-top:1px solid #80715e6b;border-bottom:1px solid #80715e6b}
+.compactDevice summary{padding:9px 0;min-height:44px;cursor:pointer}
+.deviceInset{display:grid;grid-template-columns:minmax(120px,45%) 1fr;gap:15px;align-items:center;margin-bottom:12px}
+.deviceInset video{display:block;width:100%;height:auto;background:#172018}
+.deviceInset p{font-size:.82rem;margin:0}
+.brief{background:#1b211a;color:#f4ecda;padding:clamp(47px,7vw,115px) 0}
+.requestGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(25px,6vw,90px);align-items:start}
+.requestIntro{border-top:1px solid #f4ecda75;padding-top:16px}
+.requestIntro h2{margin:clamp(14px,4vw,64px) 0 20px}
+.requestIntro>p:not(.projectKicker){color:#e4d7bf}
+.requestIntro .textLink{color:#eadbbb}
+.brief .summary{background:#eee7d9;color:#292b20;padding:clamp(19px,3.8vw,55px);min-width:0}
+.brief .summary h3{font-size:clamp(1.55rem,3vw,2.8rem);margin:0 0 16px}
+.brief .summary .btn{color:#fbf0db;background:#283226;border:1px solid #283226;min-height:46px;box-shadow:none}
+.brief .requestNote{font-size:.76rem;line-height:1.45;color:#50473a;margin:15px 0 0}
+.brief .result pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.sources{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sources p{margin:0}
+@media(min-width:751px){.caseReading{min-height:107px}}
+@media(max-width:750px){
+ .caseLead,.caseControls,.requestGrid{grid-template-columns:1fr}
+ .caseLead{gap:15px}
+ .caseMast{font-size:.68rem}
+ .caseMast p:last-child{text-align:right}
+ .caseArt img{height:clamp(340px,74vw,470px)}
+ .caseNext{display:grid;gap:4px}
+ .equipment .blueprint{position:relative;top:auto}
+ .fragrance .scentCover{min-height:clamp(400px,66svh,660px)}
+ .fragrance .scentStrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fragrance .scentStrip .choice{min-height:86px}
+ .fragrance .scentStrip .choice strong{font-size:clamp(.88rem,3.65vw,1.38rem)}
+ .requestIntro h2 br{display:none}
+ .hero .heroActions{gap:8px 17px}
+}
+@media(max-width:375px){
+ .top nav{gap:9px}
+ .caseTabs button{font-size:.83rem}
+ .caseTabs button span{font-size:.63rem}
+ .fragrance .scentStageActions{gap:5px}
+ .fragrance .scentActions{align-items:start}
+ .scentStageActions #trailBurst{padding:0 10px}
+ .scentActions .textLink{white-space:normal;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){.caseArt img{transition:none}}
+/* Tighten the second screen so the project image enters before the fold. */
+.caseScene{padding-top:clamp(29px,4.2vw,66px)}
+.caseLead{grid-template-columns:1.75fr 1fr;gap:clamp(20px,4vw,70px)}
+.caseLead h2{font-size:clamp(2.4rem,5.25vw,6.6rem)}
+.caseLead p{max-width:34ch}
+.scentStageActions #trailBurst[hidden],.specSheet[hidden],.clearModel[hidden],.compactDevice button[hidden]{display:none}
+@media(max-width:750px){.caseLead{grid-template-columns:1fr;gap:14px}.caseLead h2{font-size:clamp(2.38rem,8vw,3.8rem)}}

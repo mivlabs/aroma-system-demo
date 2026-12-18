@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const {resolve}=require('../sizing.js');
+const eq=(input,candidate,effectiveModel,status,volume=null)=>assert.deepEqual(resolve(input),{candidate,effectiveModel,status,volume});
+test('no automatic pick from a rough area band',()=>{for(const areaBand of ['small','large'])eq({areaBand},null,null,'need-dimensions');});
+test('only defensible rough preferences survive',()=>{eq({areaBand:'small',manualModel:0},null,0,'preference');eq({areaBand:'large',manualModel:0},null,null,'manual-ineligible');eq({areaBand:'large',manualModel:1},null,1,'preference');});
+test('120×4 never returns DS-150',()=>{eq({area:120,height:4},1,1,'candidate',480);eq({area:120,height:4,manualModel:0},1,null,'manual-ineligible',480);});
+test('2200×5 always goes to engineering',()=>{for(const manualModel of [null,0,1])eq({area:2200,height:5,manualModel},null,null,'outside-catalog',11000);});
+test('inclusive and independent bounds',()=>{eq({area:150,height:3},0,0,'candidate',450);eq({area:151,height:2},1,1,'candidate',302);eq({area:1800,height:5},1,1,'candidate',9000);});
+test('partial or invalid input never gives a model',()=>{for(const [area,height] of [[120,null],[null,5],[120,0],[120,NaN],[120,-4],['120',4],[Number.MAX_VALUE,100]])eq({area,height,manualModel:1},null,null,'need-dimensions');});
+test('valid manual alternative is a preference',()=>{eq({area:120,height:3,manualModel:1},0,1,'preference',360);});

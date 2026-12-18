@@ -1,5 +1,5 @@
 (() => {
-  const panel=document.getElementById('trail');
+  const panel=document.getElementById('scentArt');
   const burst=document.getElementById('trailBurst');
   const canvas=document.getElementById('trailCanvas');
   const frontCanvas=document.getElementById('trailFront');
