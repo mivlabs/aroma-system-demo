@@ -34,18 +34,29 @@ function choice(index,current,title,detail,annotation){
  button.append(indexEl,copy,mark);
  return button;
 }
+function dimensions(){
+ const a=el('areaExact'),h=el('ceiling');
+ return a.validity.valid&&h.validity.valid&&a.valueAsNumber>0&&h.valueAsNumber>0
+   ? {area:a.valueAsNumber,height:h.valueAsNumber,volume:a.valueAsNumber*h.valueAsNumber}:null;
+}
+const num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 function render(){
- const small=el('area').value==='small',rec=small?0:1,room=el('room').value;
- const m=models[model],a=aromas[scent],area=small?'до 150 м²':'больше 150 м²';
- el('devices').replaceChildren(...models.map((item,i)=>choice(i,model,item.name,item.size+' · '+item.ml+' мл',i===rec?'Кандидат на проверку':'')));
+ const dims=dimensions(),room=el('room').value;
+ const small=dims?dims.area<=150:el('area').value==='small';
+ const rec=dims?(small&&dims.volume<=450?0:1):small?0:1;
+ txt('actualVolume',dims?'Объём: '+num.format(dims.volume)+' м³. Пока без поправки на вентиляцию.':'Укажите оба значения для расчёта объёма.');
+ const m=models[model],a=aromas[scent],area=dims?num.format(dims.area)+' м²':small?'до 150 м²':'больше 150 м²';
+ el('devices').replaceChildren(...models.map((item,i)=>choice(i,model,item.name,item.size+' · '+item.ml+' мл',i===rec&&(!dims||dims.volume<=9000)?'Кандидат на проверку':'')));
  el('scents').replaceChildren(...aromas.map((item,i)=>choice(i,scent,item.name,item.type)));
  el('scentArt').dataset.scent=scent;
  const [kind,title,number]=plans[room];
  txt('planRoom',room);txt('planScale',number);txt('planTitle',title);txt('planArea','· '+area);
+ txt('dockText',room+' · '+m.name+' · '+a.name);
  el('plan').dataset.kind=kind;
  el('plan').setAttribute('aria-label',title+'. Условная схема, не расчёт покрытия.');
  el('plan').dataset.scale=small?'small':'large';
  txt('artNumber','0'+(scent+1));txt('artName',a.name);
+ el('briefCover').dataset.scent=scent;txt('briefScent',a.name);
  const trail=el('trail');
  if(trail.dataset.scent!==String(scent)){
    trail.dataset.scent=scent;
@@ -66,8 +77,9 @@ function render(){
  }));
  const source=document.createElement('div'),sourceValue=document.createElement('dd');
  sourceValue.append(productLink);source.append(node('dt','Источник'),sourceValue);el('specs').append(source);
- txt('coverageNote',!small&&model===0?'DS-150 подходит для отдельной зоны в пределах паспортного покрытия, не для всего объекта.':'Паспортное покрытие не заменяет расчёт: важны высота потолка, зонирование и вентиляция.');
+ txt('coverageNote',dims&&dims.volume>9000?'Объём выше указанного предела обеих моделей. Нужен отдельный расчёт.':rec===1&&model===0?'DS-150 подходит для отдельной зоны в пределах паспортного покрытия, не для всего объекта.':'Паспортное покрытие не заменяет расчёт: важны высота потолка, зонирование и вентиляция.');
  const rows=[['Регион',el('region').value],['Объект',room+', '+area],['Оборудование',m.name],['Композиция',a.name+' · запрос на '+m.ml+' мл']];
+ if(dims)rows.splice(2,0,['Объём',num.format(dims.volume)+' м³, потолок '+num.format(dims.height)+' м']);
  el('sum').replaceChildren(...rows.map(([key,value])=>{
    const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
  }));
@@ -85,7 +97,8 @@ for(const id of ['devices','scents'])el(id).addEventListener('click',e=>{
  const key=Number(item.dataset.key);if(id==='devices')model=key;else scent=key;
  render();el(id).querySelector('button[data-key="'+key+'"]').focus({preventScroll:true});
 });
-el('area').addEventListener('change',()=>{model=el('area').value==='small'?0:1;render()});
+for(const id of ['areaExact','ceiling'])el(id).addEventListener('input',render);
+el('area').addEventListener('change',()=>{el('areaExact').value='';el('ceiling').value='';model=el('area').value==='small'?0:1;render()});
 el('room').addEventListener('change',render);
 el('region').addEventListener('change',render);
 el('review').addEventListener('click',()=>{
@@ -105,7 +118,7 @@ function selectVenue(button){
  el('venueArt').dataset.venue=button.dataset.venue;
  txt('venueNumber',entry.number+' / 03');txt('venueTitle',entry.title);txt('venuePrompt',entry.prompt);
  el('venueCta').firstChild.nodeValue=entry.cta+' ';
- el('room').value=button.dataset.room;el('area').value=button.dataset.area;
+ el('room').value=button.dataset.room;el('area').value=button.dataset.area;el('areaExact').value='';el('ceiling').value='';
  model=button.dataset.area==='small'?0:1;render();
 }
 for(const button of venueButtons)button.addEventListener('click',()=>selectVenue(button));
@@ -114,4 +127,23 @@ render();
 
 for(const button of document.querySelectorAll('.trailChoice')){
  button.addEventListener('click',()=>{scent=Number(button.dataset.scentChoice);render()});
+}
+
+const dock=el('selectionDock');
+let dockFrame=0;
+function dockUpdate(){
+ dockFrame=0;
+ const entry=el('pick').getBoundingClientRect(),end=el('brief').getBoundingClientRect();
+ const hide=!(entry.top<innerHeight*.45&&end.top>innerHeight*.65);
+ if(dock.hidden!==hide)dock.hidden=hide;
+}
+function dockSchedule(){if(!dockFrame)dockFrame=requestAnimationFrame(dockUpdate);}
+addEventListener('scroll',dockSchedule,{passive:true});addEventListener('resize',dockSchedule,{passive:true});dockSchedule();
+if(navigator.clipboard&&navigator.clipboard.writeText){
+ const button=el('copyBrief');
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(el('preview').textContent);txt('copyStatus','Заявка скопирована.')}
+   catch{txt('copyStatus','Не удалось скопировать. Текст заявки можно выделить вручную.')}
+ });
 }
