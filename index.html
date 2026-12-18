@@ -6,7 +6,7 @@
 <div class="wrap"><div class="heroText"><p class="eyebrow">Профессиональная ароматизация</p><h1>У места<br>есть запах.</h1><p>Аромат, который становится частью пространства. Подберите оборудование и композицию для вашего бизнеса.</p><a class="btn gold" href="#pick">Подобрать ароматизацию</a></div><div class="heroFoot"><span>Для ритейла, отелей и ресторанов</span><span>Оборудование и ароматы в одном подборе</span></div></div></section>
 <main>
 <section class="scenarios" id="scenes"><div class="wrap sceneEdition">
- <div><p class="eyebrow">01 / Пространство</p><h2>Где будет<br>звучать аромат?</h2><p class="introCopy">Начните с типового пространства или задайте параметры своего объекта.</p></div>
+ <div><p class="eyebrow">Ароматизация для бизнеса</p><h2>Где будет<br>звучать аромат?</h2><p class="introCopy">Начните с типового пространства или задайте параметры своего объекта.</p></div>
  <div class="sceneGrid" aria-label="Примеры помещений">
   <button class="scene" type="button" data-room="Бутик" data-area="small"><span class="index">01</span><strong>Бутик</strong><small>Торговый зал</small><span class="arrow" aria-hidden="true">↗</span></button>
   <button class="scene" type="button" data-room="Отель" data-area="large"><span class="index">02</span><strong>Отель</strong><small>Просторное лобби</small><span class="arrow" aria-hidden="true">↗</span></button>
@@ -14,7 +14,7 @@
  </div>
 </div></section>
 <section id="pick" class="equipment"><div class="wrap">
- <header class="foliohead"><p class="eyebrow">02 / Оборудование</p><p class="folio">AROMA SYSTEM &nbsp; / &nbsp; ТЕХНИЧЕСКИЙ ЛИСТ</p></header>
+ <header class="foliohead"><p class="eyebrow">Оборудование</p><p class="folio">ДИФФУЗИОННЫЕ ДИСПЕНСЕРЫ</p></header>
  <div class="equipmentGrid">
   <figure id="plan" class="blueprint" aria-label="Условная схема помещения. Не расчёт покрытия.">
    <div class="planTop"><span>ПЛАН ПОМЕЩЕНИЯ</span><span id="planScale">A — 01</span></div>
@@ -36,13 +36,13 @@
    <h2>Модель под<br>ваше помещение.</h2>
    <div class="control"><label>Тип помещения<select id="room"><option>Бутик</option><option>Офис</option><option>Отель</option><option>Ресторан</option><option>Другое</option></select></label><label>Площадь<select id="area"><option value="small">До 150 м²</option><option value="large">Больше 150 м²</option></select></label></div>
    <div id="devices" class="deviceList" aria-label="Модели"></div>
-   <p class="hint">Покрытие уточнит менеджер с учётом объёма и вентиляции. Обе модели доступны для сравнения.</p>
+   <dl id="specs" class="specSheet"></dl><p id="coverageNote" class="hint"></p>
    <a class="textLink" href="#fragrance">К выбору аромата <span aria-hidden="true">↓</span></a>
   </div>
  </div>
 </div></section>
 <section id="fragrance" class="fragrance"><div class="wrap">
- <header class="foliohead"><p class="eyebrow">03 / Композиция</p><p class="folio">ОЛЬФАКТОРНАЯ БИБЛИОТЕКА &nbsp; / &nbsp; 01–03</p></header>
+ <header class="foliohead"><p class="eyebrow">Каталог ароматов</p><p class="folio">ДИФФУЗИОННЫЕ КОМПОЗИЦИИ</p></header>
  <div class="gallery">
   <figure id="scentArt" class="scentArt" data-scent="0" aria-label="Художественная интерпретация аромата">
    <span class="artTop">AROMA SYSTEM<br>ЭТЮДЫ ОБ АРОМАТАХ</span>
@@ -55,8 +55,8 @@
  </div>
 </div></section>
 <section id="brief" class="brief"><div class="wrap briefGrid">
- <div><p class="eyebrow">04 / Комплект</p><h2>Подбор готов<br>к проверке.</h2><p>Менеджер проверит покрытие, наличие нужной фасовки и стоимость. В демо заявка никуда не отправляется.</p></div>
- <aside class="summary" aria-label="Комплект"><div class="ticketHead"><p class="eyebrow">AROMA SYSTEM</p><span>ПОДБОР № 01</span></div><h3>Ваш комплект</h3><dl id="sum" aria-live="polite"></dl><button id="review" type="button" class="btn">Посмотреть заявку</button><div id="result" class="result" hidden aria-live="polite"><strong>Такую заявку увидит менеджер:</strong><pre id="preview"></pre></div></aside>
+ <div><p class="eyebrow">Консультация</p><h2>Комплект для<br>вашего объекта.</h2><p>Выберите регион и проверьте, что увидит менеджер: тип объекта, оборудование и аромат. Дальше он уточнит условия монтажа и стоимость. Демо ничего не отправляет.</p></div>
+ <aside class="summary" aria-label="Комплект"><div class="ticketHead"><p class="eyebrow">AROMA SYSTEM</p><span>ПРОЕКТНЫЙ ЗАПРОС</span></div><h3>Ваш комплект</h3><label class="region">Регион объекта<select id="region"><option>Москва и область</option><option>Санкт-Петербург и область</option><option>Другой регион</option></select></label><dl id="sum" aria-live="polite"></dl><button id="review" type="button" class="btn">Посмотреть заявку</button><div id="result" class="result" hidden aria-live="polite"><strong>Такую заявку увидит менеджер:</strong><pre id="preview"></pre></div></aside>
 </div></section></main>
-<footer class="wrap sources"><div class="note"><strong>Демонстрационный прототип MIV Labs.</strong> Показывает сценарий покупки, не является действующим магазином. Иллюстрации передают атмосферу, а не внешний вид товара.</div><div class="credits">Визуальные референсы: <a href="https://scentair.com/">ScentAir</a>, <a href="https://aromatechscent.com/pages/b2b-landing">AromaTech for Business</a> и <a href="https://diptyqueparis.com/en-de/pages/guide-diffusers-home-fragrances">Diptyque, гид по ароматизации пространств</a>.</div><details><summary>Источники характеристик</summary><ul><li><a href="https://www.aromasystems.ru/oborudovanie/dispenser-ds150">DS‑150, спецификация</a> и <a href="https://aroma-system.com/shop?viewmode=list">каталог Aroma System</a></li><li><a href="https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300">BTX A5000</a></li><li><a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-vanil">Ваниль</a>, <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/parfyumnye-aromaty/diffuzionnyj-aromat-angel">Ангел</a> и <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/fruktovye-aromaty/diffuzionnyj-aromat-vishnya-2">Вишня</a></li></ul></details></footer>
+<footer class="wrap sources"><div class="note"><strong>Демонстрационный прототип MIV Labs.</strong> Показывает сценарий покупки, не является действующим магазином. Иллюстрации передают атмосферу, а не внешний вид товара.</div><div class="credits">Визуальные референсы: <a href="https://scentair.com/">ScentAir</a>, <a href="https://aromatechscent.com/pages/b2b-landing">AromaTech for Business</a> и <a href="https://diptyqueparis.com/en-de/pages/guide-diffusers-home-fragrances">Diptyque, гид по ароматизации пространств</a>.</div><details><summary>Источники характеристик</summary><ul><li><a href="https://aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-ds-150">DS‑150, спецификация</a> и <a href="https://aroma-system.com/shop?viewmode=list">каталог Aroma System</a></li><li><a href="https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300">BTX A5000</a></li><li><a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/realistichnye-aromaty/diffuzionnyj-aromat-vanil">Ваниль</a>, <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/parfyumnye-aromaty/diffuzionnyj-aromat-angel">Ангел</a> и <a href="https://www.aroma-system.com/shop/katalog-aromatov/diffuzionnye-aromaty/fruktovye-aromaty/diffuzionnyj-aromat-vishnya-2">Вишня</a></li></ul></details></footer>
 <script src="app.js" defer></script></body></html>

@@ -1,11 +1,11 @@
 const models=[
- {name:'DS-150',size:'До 150 м² / 450 м³',ml:150},
- {name:'BTX A5000',size:'До 9 000 м³ по каталогу',ml:500}
+ {name:'DS-150',size:'До 150 м² / 450 м³',ml:150,dimensions:'180 × 60 × 220 мм',mount:'Возможно подключение к вентиляции',url:'https://aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-ds-150'},
+ {name:'BTX A5000',size:'До 9 000 м³ по каталогу',ml:500,dimensions:'320 × 190 × 360 мм',mount:'Автономно, на стену или к вентиляции',url:'https://www.aroma-system.com/shop/oborudovanie-dlya-aromatizatsii-pomeshenij/diffuzionnyj-dispenser-atmospheric-d300'}
 ];
 const aromas=[
  {name:'Ваниль',type:'Тёплый, сладкий'},
  {name:'Вишня',type:'Цветочный, древесный'},
- {name:'Ангел',type:'Фруктовый, парфюмный'}
+ {name:'Ангел',type:'Фрукты, ваниль и карамель'}
 ];
 const el=id=>document.getElementById(id);
 const txt=(id,value)=>{el(id).textContent=value};
@@ -37,7 +37,16 @@ function render(){
  el('plan').dataset.scale=small?'small':'large';
  txt('artNumber','0'+(scent+1));txt('artName',a.name);
  txt('volume',m.name+' · запрос на '+m.ml+' мл. Наличие фасовки уточнит менеджер.');
- const rows=[['Объект',room+', '+area],['Оборудование',m.name],['Композиция',a.name+' · запрос на '+m.ml+' мл']];
+ const specRows=[['Габариты',m.dimensions],['Монтаж',m.mount],['Ёмкость',m.ml+' мл']];
+ const productLink=node('a','Характеристики в каталоге','sourceLink');
+ productLink.href=m.url;productLink.target='_blank';productLink.rel='noopener';
+ el('specs').replaceChildren(...specRows.map(([key,value])=>{
+   const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
+ }));
+ const source=document.createElement('div'),sourceValue=document.createElement('dd');
+ sourceValue.append(productLink);source.append(node('dt','Источник'),sourceValue);el('specs').append(source);
+ txt('coverageNote',!small&&model===0?'DS-150 подходит для отдельной зоны в пределах паспортного покрытия, не для всего объекта.':'Паспортное покрытие не заменяет расчёт: важны высота потолка, зонирование и вентиляция.');
+ const rows=[['Регион',el('region').value],['Объект',room+', '+area],['Оборудование',m.name],['Композиция',a.name+' · запрос на '+m.ml+' мл']];
  el('sum').replaceChildren(...rows.map(([key,value])=>{
    const row=document.createElement('div');row.append(node('dt',key),node('dd',value));return row;
  }));
@@ -57,6 +66,7 @@ for(const id of ['devices','scents'])el(id).addEventListener('click',e=>{
 });
 el('area').addEventListener('change',()=>{model=el('area').value==='small'?0:1;render()});
 el('room').addEventListener('change',render);
+el('region').addEventListener('change',render);
 el('review').addEventListener('click',()=>{
  review=!review;render();
  if(review)el('result').scrollIntoView({block:'nearest'});

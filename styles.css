@@ -100,3 +100,11 @@ select{appearance:none;display:block;width:100%;min-height:44px;background:trans
 @media(prefers-reduced-motion:reduce){*,*::before{scroll-behavior:auto!important;transition:none!important}}
 .planSignal{transform-origin:240px 183px;transition:transform .35s ease}
 .blueprint[data-scale=large] .planSignal{transform:scale(1.16)}
+.specSheet{margin:12px 0 0;padding:0;border-bottom:1px solid var(--hair);font-size:.77rem}
+.specSheet div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:4px 4px}
+.specSheet dt,.region{color:#4b594c}
+.specSheet dd{margin:0}
+.sourceLink{font-size:.73rem}
+.specSheet div:last-child{padding-bottom:10px}
+.region{display:block;max-width:23rem;font-size:.76rem;margin:0 0 18px}
+.summary .region select{min-height:39px}
