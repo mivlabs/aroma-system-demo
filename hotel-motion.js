@@ -3,7 +3,39 @@
  const inline=document.getElementById('hotelPlay'),launch=document.getElementById('hotelLaunch'),launchText=document.getElementById('hotelLaunchText');
  if(!view||!clip||!inline||!launch||!launchText||!clip.canPlayType('video/mp4'))return;
  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+ const wisps=view.querySelector('.accordWisps');
+ const notes=Array.from(wisps?.querySelectorAll('[data-note]')||[]);
  const visibleEnough=.60;
+ let frame=0;
+ const cues=[[4.1,6.1],[9.8,12.0]];
+ function easeInOut(a,b,t){
+   const q=Math.max(0,Math.min(1,(t-a)/(b-a)));
+   return q*q*(3-2*q);
+ }
+ function paintScent(t){
+   const blue=easeInOut(...cues[0],t),amber=easeInOut(...cues[1],t);
+   const chapter=amber>=.5?'lounge':blue>=.5?'desk':'entry';
+   if(wisps&&!motionPreference.matches){
+     const weights=[1-blue,blue-amber,amber];
+     wisps.dataset.timed='';
+     for(const [i,note] of notes.entries()){
+       const origin=[0,cues[0][0],cues[1][0]][i];
+       note.style.setProperty('--note-weight',weights[i].toFixed(3));
+       note.style.setProperty('--scent-progress',Math.max(0,Math.min(1,(t-origin)/6)).toFixed(3));
+     }
+   }else if(wisps)delete wisps.dataset.timed;
+   updateChapter(chapter);
+ }
+ function frameLoop(){
+   frame=0;
+   if(view.dataset.motion!=='playing'||clip.paused)return;
+   paintScent(clip.currentTime);
+   if(!motionPreference.matches)frame=requestAnimationFrame(frameLoop);
+ }
+ function startFrames(){
+   if(frame)cancelAnimationFrame(frame);
+   frameLoop();
+ }
  let version=0,lastChapter=null,seen=false,visibility=0,autoUsed=false,fromAuto=false;
  clip.muted=true;
  function syncButton(state){
@@ -28,6 +60,7 @@
  }
  function reset(){
    autoUsed=true;fromAuto=false;version++;clip.pause();
+   if(wisps)delete wisps.dataset.timed;
    view.dataset.motion='still';updateChapter(view.dataset.zone,true);syncButton('still');
  }
  async function start(automatic=false){
@@ -40,9 +73,10 @@
      await clip.play();
      if(token!==version)return;
      view.dataset.motion='playing';syncButton('playing');
-     updateChapter(clip.currentTime<5.8?'entry':clip.currentTime<12.1?'desk':'lounge');
+     startFrames();
    }catch{
      if(token!==version)return;
+     if(wisps)delete wisps.dataset.timed;
      view.dataset.motion='still';updateChapter(view.dataset.zone,true);syncButton('error');
    }
  }
@@ -60,11 +94,11 @@
  view.addEventListener('hotel-zone-change',reset);
  clip.addEventListener('timeupdate',()=>{
   if(view.dataset.motion==='playing'||view.dataset.motion==='paused'){
-    updateChapter(clip.currentTime<5.8?'entry':clip.currentTime<12.1?'desk':'lounge');
+    paintScent(clip.currentTime);
   }
  });
  clip.addEventListener('ended',()=>{
-   view.dataset.motion='ended';updateChapter('lounge');syncButton('ended');
+   view.dataset.motion='ended';paintScent(clip.duration||clip.currentTime);syncButton('ended');
  });
  function pauseAway(){
    if(view.dataset.motion==='playing'){
@@ -90,5 +124,9 @@
  });
  motionPreference.addEventListener?.('change',()=>{
    if(motionPreference.matches&&fromAuto)pauseAway();
+   if(['playing','paused','ended'].includes(view.dataset.motion)){
+     paintScent(clip.currentTime);
+     if(view.dataset.motion==='playing')startFrames();
+   }
  });
 })();
