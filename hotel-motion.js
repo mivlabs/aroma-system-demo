@@ -2,7 +2,10 @@
  const view=document.getElementById('hotelView'),clip=document.getElementById('hotelMotion');
  const inline=document.getElementById('hotelPlay'),launch=document.getElementById('hotelLaunch'),launchText=document.getElementById('hotelLaunchText');
  if(!view||!clip||!inline||!launch||!launchText||!clip.canPlayType('video/mp4'))return;
- let version=0,lastChapter=null,observedInView=false;
+ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+ const visibleEnough=.60;
+ let version=0,lastChapter=null,seen=false,visibility=0,autoUsed=false,fromAuto=false;
+ clip.muted=true;
  function syncButton(state){
    const names={
     still:['Смотреть ароматный маршрут','▶ Воспроизвести'],
@@ -24,10 +27,11 @@
    view.dispatchEvent(new CustomEvent('hotel-scene-chapter',{detail:{zone:key}}));
  }
  function reset(){
-   version++;clip.pause();
+   autoUsed=true;fromAuto=false;version++;clip.pause();
    view.dataset.motion='still';updateChapter(view.dataset.zone,true);syncButton('still');
  }
- async function start(){
+ async function start(automatic=false){
+   fromAuto=automatic;
    if(!clip.hasAttribute('src'))clip.src='hotel-walkthrough.mp4';
    const token=++version;
    if(view.dataset.motion!=='paused'&&clip.readyState>0)clip.currentTime=0;
@@ -43,6 +47,7 @@
    }
  }
  function toggle(){
+   autoUsed=true;fromAuto=false;
    if(!clip.paused&&view.dataset.motion==='playing'){
      clip.pause();view.dataset.motion='paused';syncButton('paused');return;
    }
@@ -61,10 +66,29 @@
  clip.addEventListener('ended',()=>{
    view.dataset.motion='ended';updateChapter('lounge');syncButton('ended');
  });
- new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting)observedInView=true;
-   else if(observedInView&&view.dataset.motion==='playing'){
+ function pauseAway(){
+   if(view.dataset.motion==='playing'){
      clip.pause();view.dataset.motion='paused';syncButton('paused');
+   }else if(fromAuto&&view.dataset.motion==='loading'){
+     version++;clip.pause();view.dataset.motion='still';syncButton('still');
    }
- },{threshold:.04}).observe(view);
+ }
+ function maybeAutoplay(){
+   if(autoUsed||motionPreference.matches||document.hidden||visibility<visibleEnough)return;
+   autoUsed=true;start(true);
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+   const entry=entries[entries.length-1];
+   visibility=entry.intersectionRatio;
+   if(visibility>=.04)seen=true;
+   else if(seen)pauseAway();
+   maybeAutoplay();
+ },{threshold:[0,.04,visibleEnough]}).observe(view);
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden)pauseAway();
+   else maybeAutoplay();
+ });
+ motionPreference.addEventListener?.('change',()=>{
+   if(motionPreference.matches&&fromAuto)pauseAway();
+ });
 })();
