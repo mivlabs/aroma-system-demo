@@ -4,26 +4,36 @@
  if(!view||!clip||!inline||!launch||!launchText||!clip.canPlayType('video/mp4'))return;
  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
  const wisps=view.querySelector('.accordWisps');
- const notes=Array.from(wisps?.querySelectorAll('[data-note]')||[]);
  const visibleEnough=.60;
  let frame=0;
- const cues=[[4.1,6.1],[9.8,12.0]];
+ const cues=[[3.4,6.8],[8.95,12.85]];
  function easeInOut(a,b,t){
    const q=Math.max(0,Math.min(1,(t-a)/(b-a)));
    return q*q*(3-2*q);
+ }
+ const mix=(a,b,q)=>a+(b-a)*q;
+ function clearScentTimeline(){
+   if(wisps){delete wisps.dataset.timed;
+     for(const key of ['x','y','hue','saturation','alpha'])wisps.style.removeProperty('--vapor-'+key);
+   }
+   view.style.removeProperty('--vapor-label');
  }
  function paintScent(t){
    const blue=easeInOut(...cues[0],t),amber=easeInOut(...cues[1],t);
    const chapter=amber>=.5?'lounge':blue>=.5?'desk':'entry';
    if(wisps&&!motionPreference.matches){
-     const weights=[1-blue,blue-amber,amber];
      wisps.dataset.timed='';
-     for(const [i,note] of notes.entries()){
-       const origin=[0,cues[0][0],cues[1][0]][i];
-       note.style.setProperty('--note-weight',weights[i].toFixed(3));
-       note.style.setProperty('--scent-progress',Math.max(0,Math.min(1,(t-origin)/6)).toFixed(3));
-     }
-   }else if(wisps)delete wisps.dataset.timed;
+     // Keep the exact same silhouette moving through the film; only its tint changes.
+     const drift=Math.min(1,Math.max(0,t/16));
+     wisps.style.setProperty('--vapor-x',mix(12,-17,drift).toFixed(3)+'%');
+     wisps.style.setProperty('--vapor-y',mix(2,-3,drift).toFixed(3)+'%');
+     wisps.style.setProperty('--vapor-hue',mix(mix(29,137,blue),0,amber).toFixed(3)+'deg');
+     const saturation=mix(mix(.82,.85,blue),1.10,amber)-.48*amber*(1-amber);
+     wisps.style.setProperty('--vapor-saturation',saturation.toFixed(3));
+     wisps.style.setProperty('--vapor-alpha',mix(.69,.66,drift).toFixed(3));
+     const titleDistance=Math.min(...cues.map(([a,b])=>Math.abs(t-(a+b)/2)));
+     view.style.setProperty('--vapor-label',easeInOut(.13,.46,titleDistance).toFixed(3));
+   }else clearScentTimeline();
    updateChapter(chapter);
  }
  function frameLoop(){
@@ -60,7 +70,7 @@
  }
  function reset(){
    autoUsed=true;fromAuto=false;version++;clip.pause();
-   if(wisps)delete wisps.dataset.timed;
+   clearScentTimeline();
    view.dataset.motion='still';updateChapter(view.dataset.zone,true);syncButton('still');
  }
  async function start(automatic=false){
@@ -76,7 +86,7 @@
      startFrames();
    }catch{
      if(token!==version)return;
-     if(wisps)delete wisps.dataset.timed;
+     clearScentTimeline();
      view.dataset.motion='still';updateChapter(view.dataset.zone,true);syncButton('error');
    }
  }

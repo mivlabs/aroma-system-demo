@@ -673,14 +673,12 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .accordWisps{position:absolute;inset:0;mix-blend-mode:screen;z-index:1;overflow:hidden;
  -webkit-mask-image:radial-gradient(ellipse at 61% 53%,#000 0%,#000e 30%,#0006 56%,transparent 77%);
  mask-image:radial-gradient(ellipse at 61% 53%,#000 0%,#000e 30%,#0006 56%,transparent 77%)}
-.accordWisp{position:absolute;inset:-10% -19%;background:url('trail-vapor.webp') var(--note-position,center)/cover no-repeat;
- opacity:0;filter:contrast(1.56) brightness(.87) var(--note-color);
- transform:translate3d(calc(14% - 23% * var(--scent-progress,0)),var(--note-height,0%),0) rotate(var(--note-angle)) scale(1.04)}
-.accordWisp[data-note="entry"]{--note-color:sepia(.84) hue-rotate(29deg) saturate(.82);--note-position:58% 56%;--note-height:3%;--note-angle:-8deg}
-.accordWisp[data-note="desk"]{--note-color:sepia(.78) hue-rotate(137deg) saturate(.85);--note-position:69% 45%;--note-height:-3%;--note-angle:7deg}
-.accordWisp[data-note="lounge"]{--note-color:sepia(.94) saturate(1.3);--note-position:75% 64%;--note-height:5%;--note-angle:-4deg}
-.caseArt[data-accord="entry"] [data-note="entry"],.caseArt[data-accord="desk"] [data-note="desk"],.caseArt[data-accord="lounge"] [data-note="lounge"]{opacity:.55}
-.accordWisps[data-timed] .accordWisp[data-note]{opacity:calc(var(--note-weight,0) * .78)}
+.accordWisp{position:absolute;inset:-10% -19%;background:url('trail-vapor.webp') 64% 53%/cover no-repeat;
+ opacity:var(--vapor-alpha,.55);filter:contrast(1.56) brightness(.87) sepia(.83) hue-rotate(var(--vapor-hue,29deg)) saturate(var(--vapor-saturation,.82));
+ transform:translate3d(var(--vapor-x,6%),var(--vapor-y,2%),0) rotate(-5deg) scale(1.04)}
+.caseArt[data-accord="desk"] .accordWisps:not([data-timed]){--vapor-hue:137deg;--vapor-saturation:.85}
+.caseArt[data-accord="lounge"] .accordWisps:not([data-timed]){--vapor-hue:0deg;--vapor-saturation:1.10}
+.accordLabel{opacity:var(--vapor-label,1)}
 .accordLabel:before{content:"";position:absolute;z-index:-1;inset:-35% -24% -62% -35%;background:radial-gradient(ellipse,#15120c78,transparent 71%)}
 .caseAtlas .caseArt figcaption{z-index:4}
 .caseReading.caseScent{grid-template-columns:minmax(0,1.2fr) minmax(200px,.60fr);gap:clamp(12px,4vw,70px)}
