@@ -95,7 +95,12 @@
    if(!clip.paused&&view.dataset.motion==='playing'){
      clip.pause();view.dataset.motion='paused';syncButton('paused');return;
    }
-   if(view.dataset.motion!=='loading')start();
+   if(view.dataset.motion!=='loading'){
+     const frameBox=view.getBoundingClientRect();
+     if(frameBox.top<0||frameBox.bottom>innerHeight)
+       view.scrollIntoView({block:'center',behavior:motionPreference.matches?'instant':'smooth'});
+     start();
+   }
  }
  for(const ui of [launch,inline]){
    ui.hidden=false;ui.setAttribute('aria-controls','hotelMotion');ui.setAttribute('aria-pressed','false');

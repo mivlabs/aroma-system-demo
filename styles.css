@@ -693,3 +693,35 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
  .caseScentLinks{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){.accordWisp{transform:none}}
+
+
+/* A single product chapter bridges the fragrance gallery and the project calculator. */
+.deviceChapter{background:#1b2018;color:#f9f2df;padding:clamp(23px,4.2vw,67px) 0}
+.deviceChapterGrid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);align-items:center;gap:clamp(30px,5.8vw,95px)}
+.deviceStage{margin:0;position:relative;min-width:0;background:#171c15}
+.deviceStage video{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.deviceStageCaption{position:absolute;inset:auto 0 0;padding:16px;display:flex;align-items:end;justify-content:space-between;gap:12px;background:linear-gradient(transparent,#121710e8);color:#f9f2df;font-size:.73rem}
+.deviceWatch{background:#1e241bdc;min-height:44px;color:#fff4db;border:1px solid #f4e7b788;padding:7px 12px;white-space:nowrap;font-size:.82rem}
+.deviceWatch:hover{background:#3a4631}
+.deviceWatch span{margin-left:6px}
+.deviceKicker{font-size:.82rem;font-weight:650;color:#d9e1aa;margin-bottom:clamp(14px,2.4vw,27px)}
+.deviceChapter h2{font:400 clamp(2.5rem,5.1vw,5.9rem)/1.01 var(--type-display);letter-spacing:-.042em}
+.deviceDesc{margin:18px 0 21px;max-width:37ch;color:#e8e4d3;font-size:clamp(.94rem,1.26vw,1.15rem)}
+.deviceFacts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #f0eed349;border-bottom:1px solid #f0eed349;max-width:360px}
+.deviceFacts div{padding:10px 0}
+.deviceFacts dt{font-size:.73rem;color:#d7d1b4}
+.deviceFacts dd{margin:1px 0 0;font-weight:620;font-size:1.04rem}
+.deviceChapter .btn{font-size:.91rem;gap:10px}
+.projectCarry{border-left:2px solid #65794b;padding:6px 12px;margin:12px 0 6px;font-size:.85rem;font-weight:620;color:#344631}
+@media(max-width:750px){
+ .deviceChapterGrid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .deviceChapterCopy{display:contents}
+ .deviceKicker{grid-row:1;margin:0 0 -12px}
+ .deviceChapter h2{grid-row:2}
+ .deviceChapter h2 br{display:none}
+ .deviceStage{grid-row:3}
+ .deviceDesc{margin:0}
+ .deviceStageCaption{padding:11px}
+ .deviceStageCaption>span{max-width:17ch;font-size:.68rem}
+ .deviceChapter .btn{justify-self:start;margin:0}
+}

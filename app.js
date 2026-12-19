@@ -27,10 +27,12 @@ const zones={
  lounge:{name:'Лаунж',short:'Лаунж',moment:'В лаунже · хочется остаться',aroma:0,copy:'Тёплый акцент для тихой зоны. Ваниль лучше пробовать деликатно: гости проводят здесь больше времени, чем в холле.'}
 };
 let showcaseZone='entry';
+const zoneTabs=[...document.querySelectorAll('.caseTabs button')];
 function previewZone(key){
  const item=zones[key];
  if(!item)return;
  showcaseZone=key;
+ for(const b of zoneTabs)b.setAttribute('aria-pressed',String(b.dataset.zone===key));
  const name=aromas[item.aroma].name;
  el('caseScent').dataset.zone=key;
  const view=el('hotelView');
@@ -115,6 +117,9 @@ function render(){
    row.append(node('dt','Источник'),detail);specs.append(row);
  }else specs.replaceChildren();
  const a=aromas[scent];
+ const carry=el('projectCarry');
+ carry.hidden=!(projectZone&&room==='Отель');
+ if(!carry.hidden)carry.textContent='Отель / '+projectZone+' / '+a.name;
  txt('volume','Выбранный аромат: '+a.name+'.');
  const rows=[['Регион',el('region').value||'Не указан'],['Объект',[room,formatArea].filter(Boolean).join(', ')||'Не указан']];
  if(projectZone && room==='Отель')rows.push(['Зона',projectZone]);
@@ -147,9 +152,8 @@ el('region').addEventListener('change',render);
 el('review').addEventListener('click',()=>{
  review=!review;render();if(review)el('result').scrollIntoView({block:'nearest'});
 });
-for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener('click',()=>{
+for(const b of zoneTabs)b.addEventListener('click',()=>{
  zone=b.dataset.zone;
- for(const other of document.querySelectorAll('.caseTabs button'))other.setAttribute('aria-pressed',String(other===b));
  previewZone(zone);
  const view=el('hotelView');
  view.dataset.zone=zone;
@@ -160,13 +164,13 @@ for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener(
  view.dispatchEvent(new CustomEvent('hotel-zone-change',{detail:{zone}}));
 });
 el('hotelView').addEventListener('hotel-scene-chapter',e=>previewZone(e.detail.zone));
-el('followZoneScent').addEventListener('click',()=>{scent=zones[showcaseZone].aroma;render();});
 previewZone(zone);
-el('useZone').addEventListener('click',()=>{
+function takeHotelZone(){
  const nextZone=zones[showcaseZone].name;
  if(el('room').value!=='Отель'||projectZone!==nextZone){el('area').value='';el('areaExact').value='';el('ceiling').value='';manual=null;}
  el('room').value='Отель';projectZone=nextZone;scent=zones[showcaseZone].aroma;render();
-});
+}
+for(const link of ['followZoneScent','useZone'])el(link).addEventListener('click',takeHotelZone);
 if(navigator.clipboard?.writeText){
  const b=el('copyBrief');
  b.hidden=false;

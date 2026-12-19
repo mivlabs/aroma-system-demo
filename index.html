@@ -55,7 +55,22 @@
   </div>
  </figure>
  <div id="scents" class="scentStrip" role="group" aria-label="Ароматы"></div>
- <div class="wrap scentActions"><p id="volume" class="hint"></p><a class="textLink" href="#pick">Дальше к объекту <span aria-hidden="true">↓</span></a></div>
+ <div class="wrap scentActions"><p id="volume" class="hint"></p><a class="textLink" href="#device">Как работает оборудование <span aria-hidden="true">↓</span></a></div>
+</section>
+<section id="device" class="deviceChapter" aria-labelledby="deviceTitle">
+ <div class="wrap deviceChapterGrid">
+  <figure class="deviceStage">
+   <video id="deviceFilm" width="640" height="640" preload="none" muted playsinline aria-label="Как открывается корпус DS-150" poster="device-front-render.webp"><source src="device-motion.mp4" type="video/mp4"></video>
+   <figcaption class="deviceStageCaption"><span>Концептуальная 3D-визуализация</span><button id="deviceFilmPlay" class="deviceWatch" type="button" aria-controls="deviceFilm" hidden>Открыть дверцу <span aria-hidden="true">↗</span></button></figcaption>
+  </figure>
+  <div class="deviceChapterCopy">
+   <p class="deviceKicker">Технология аромата</p>
+   <h2 id="deviceTitle">Что создаёт<br> шлейф.</h2>
+   <p class="deviceDesc">Внутри DS‑150 флакон с композицией. Сам прибор можно подключить к вентиляции, а подходящую модель подбирают по объёму помещения.</p>
+   <dl class="deviceFacts"><div><dt>Модель</dt><dd>DS‑150</dd></div><div><dt>Флакон</dt><dd>150 мл</dd></div></dl>
+   <a class="btn gold" href="#pick">Подобрать для моего помещения <span aria-hidden="true">↓</span></a>
+  </div>
+ </div>
 </section>
 <section id="pick" class="equipment"><div class="wrap">
  <header class="foliohead"><p class="eyebrow">Оборудование</p><p class="folio">Диффузионные диспенсеры</p></header>
@@ -100,7 +115,7 @@
    <figcaption class="planBottom"><span><i></i><b id="planRoom">Бутик</b> <span id="planArea">· до 150 м²</span></span><span>Условная схема</span></figcaption>
   </figure>
   <div class="spec">
-   <p class="projectKicker">Параметры объекта</p><h2>С чего начнём.</h2><p class="specIntro">Выберите тип помещения. Если знаете площадь и высоту, покажем, какие модели имеет смысл проверять.</p>
+   <p class="projectKicker">Параметры объекта</p><h2>С чего начнём.</h2><p id="projectCarry" class="projectCarry" hidden></p><p class="specIntro">Выберите тип помещения. Если знаете площадь и высоту, покажем, какие модели имеет смысл проверять.</p>
    <div class="control"><label>Тип помещения<select id="room"><option value="">Не выбран</option><option>Бутик</option><option>Офис</option><option>Отель</option><option>Ресторан</option><option>Другое</option></select></label><label>Площадь<select id="area"><option value="">Не указана</option><option value="small">До 150 м²</option><option value="large">Больше 150 м²</option></select></label></div>
    <div class="volumeCheck" id="volumeCheck"><div class="dimensionsInput">
    <label>Площадь, м²<input id="areaExact" type="number" inputmode="decimal" min="1" max="200000" step="any" placeholder="Например, 120"></label>
@@ -108,20 +123,14 @@
   </div><output id="actualVolume">Укажите оба значения для расчёта объёма.</output></div>
   <p id="coverageNote" class="sizingNote" aria-live="polite"></p><div id="devices" class="deviceList" aria-label="Модели для предварительного подбора"></div><button type="button" class="clearModel" id="clearModel" hidden>Снять выбор модели</button>
    <dl id="specs" class="specSheet" hidden></dl>
-   <details id="device" class="compactDevice">
-  <summary>Посмотреть, как устроен DS‑150</summary>
-  <div class="deviceInset">
-  <video id="deviceFilm" width="640" height="640" preload="none" muted playsinline poster="device-front-render.webp"><source src="device-motion.mp4" type="video/mp4"></video>
-  <div><p>Флакон на 150 мл расположен внутри корпуса. Концептуальная 3D-визуализация, не фотография товара.</p><button class="textLink" id="deviceFilmPlay" type="button" hidden>Открыть дверцу</button></div>
-  </div>
- </details>
+
  <a class="textLink" href="#brief">К запросу на расчёт <span aria-hidden="true">↓</span></a>
   </div>
  </div>
 </div></section>
 <section id="brief" class="brief" aria-labelledby="requestTitle"><div class="wrap requestGrid">
  <div class="requestIntro">
-  <p class="projectKicker">Проектный запрос</p><h2 id="requestTitle">Обсудить<br>ваш объект.</h2>
+  <p class="projectKicker">Проектный запрос</p><h2 id="requestTitle">Обсудить<br> ваш объект.</h2>
   <p>Проверим, как устроены зоны, где можно установить оборудование и какой аромат подойдёт пространству.</p>
   <a class="textLink" href="#pick">Изменить параметры <span aria-hidden="true">↑</span></a>
  </div>
