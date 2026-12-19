@@ -33,8 +33,15 @@ function previewZone(key){
  showcaseZone=key;
  const name=aromas[item.aroma].name;
  el('caseScent').dataset.zone=key;
+ const view=el('hotelView');
+ if(view.dataset.accord!==key){
+   view.dataset.accord=key;
+   // Replace only the visual wisp so each scent cue starts a fresh, short breath.
+   const wisp=view.querySelector('.accordWisp');
+   if(wisp)wisp.replaceWith(wisp.cloneNode(false));
+ }
  txt('zoneMoment',item.moment);txt('zoneTitle',name);txt('zoneText',item.copy);
- txt('hotelViewCaption',item.short+' · '+name);
+ txt('hotelViewCaption',item.short);
  el('followZoneScent').setAttribute('aria-label','Посмотреть аромат «'+name+'»');
 }
 function node(tag,text,cls){

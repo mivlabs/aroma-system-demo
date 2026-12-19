@@ -15,19 +15,22 @@
     <button type="button" aria-pressed="false" aria-controls="hotelView" data-zone="desk"><span>02</span><b>Стойка</b><small>Лазурные мечты</small></button>
     <button type="button" aria-pressed="false" aria-controls="hotelView" data-zone="lounge"><span>03</span><b>Лаунж</b><small>Ваниль</small></button>
    </div>
-   <figure id="hotelView" class="caseArt" data-zone="entry">
+   <figure id="hotelView" class="caseArt" data-zone="entry" data-accord="entry">
     <img data-zone-view="entry" src="lobby-scale.webp" alt="Вход: вид из входной группы в высокий каменный холл" width="1536" height="1024" loading="lazy" decoding="async">
     <img data-zone-view="desk" src="lobby-reception.webp" alt="Стойка: длинная бронзовая стойка и рабочие места регистрации" width="1536" height="1024" loading="lazy" decoding="async" aria-hidden="true">
     <img data-zone-view="lounge" src="lobby-lounge.webp" alt="Лаунж: мягкие кресла и кожаный диван в тихой зоне отеля" width="1536" height="1024" loading="lazy" decoding="async" aria-hidden="true">
     <video id="hotelMotion" width="1920" height="1080" preload="none" muted playsinline aria-hidden="true"></video>
-    <figcaption><div><span id="hotelViewCaption">Вход · Зелёный чай</span><small>Интерьерная визуализация</small></div><button id="hotelPlay" type="button" hidden>▶ Воспроизвести</button></figcaption>
+    <div class="hotelAccord">
+     <div class="accordTexture" aria-hidden="true"></div>
+     <div class="accordWisps" aria-hidden="true"><div class="accordWisp"></div></div>
+     <div class="accordLabel"><p>Аромат в кадре</p><h3 id="zoneTitle">Зелёный чай</h3></div>
+    </div>
+    <figcaption><div><span id="hotelViewCaption">Вход</span><small>Интерьерная визуализация</small></div><button id="hotelPlay" type="button" hidden>▶ Воспроизвести</button></figcaption>
    </figure>
   </div>
   <div class="caseReading caseScent" id="caseScent" data-zone="entry">
-   <div class="caseSample" aria-hidden="true"></div>
    <div class="caseScentText" aria-live="polite">
     <p class="projectKicker" id="zoneMoment">У входа · первое впечатление</p>
-    <h3 id="zoneTitle">Зелёный чай</h3>
     <p id="zoneText">Лёгкая зелёная нота на входе. У открывающихся дверей особенно важно учесть поток воздуха, чтобы аромат не исчезал у порога.</p>
    </div>
    <div class="caseScentLinks"><a class="textLink" href="#fragrance" id="followZoneScent">Посмотреть аромат <span aria-hidden="true">↓</span></a><a class="textLink" href="#pick" id="useZone">Рассчитать для этой зоны <span aria-hidden="true">↓</span></a></div>
