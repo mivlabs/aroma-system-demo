@@ -626,3 +626,41 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
  .caseAtlas .caseArt[data-motion="paused"] #hotelMotion,
  .caseAtlas .caseArt[data-motion="ended"] #hotelMotion{object-fit:contain;background:#1f1b16}
 }
+
+/* Film is evidence of how scent works in a space, not a hotel promotion. */
+.caseLead h2{font-size:clamp(2.4rem,4.76vw,6.1rem);letter-spacing:-.053em}
+.caseLeadCopy{display:grid;align-content:end;gap:14px}
+.caseLeadCopy p{margin:0}
+.caseLaunch{justify-self:start;display:inline-flex;align-items:center;gap:11px;min-height:51px;max-width:100%;padding:8px 13px;border:1px solid #2a3125;background:#2a3125;color:#fcf1d8;cursor:pointer;text-align:left;font:600 .83rem/1.26 var(--type-ui)}
+.caseLaunch[hidden]{display:none}
+.caseLaunch:hover{background:#3b4b37}
+.caseLaunch small{white-space:nowrap;margin-left:.23rem;color:#ebd9b8;font-size:.73rem;font-weight:450}
+.casePlayGlyph{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid #eee1cb89;border-radius:50%;font-size:.58rem}
+.caseLaunch[aria-pressed=true] .casePlayGlyph{visibility:hidden;width:0}
+.caseAtlas .caseTabs button{display:grid;grid-template-columns:20px auto;grid-template-areas:'ordinal place' 'ordinal blend';gap:1px 5px;min-height:63px}
+.caseTabs button b{grid-area:place;font-weight:650;font-size:.94rem}
+.caseTabs button span{grid-area:ordinal;align-self:start;margin-top:3px}
+.caseTabs button small{grid-area:blend;color:#574b3a;font-size:.76rem;font-weight:500;line-height:1.15}
+.caseAtlas .caseArt figcaption{padding-top:36px}
+.caseAtlas #hotelViewCaption{font-weight:600;font-size:clamp(.76rem,1.35vw,1.02rem)}
+.caseReading.caseScent{display:grid;grid-template-columns:minmax(86px,132px) minmax(0,1.2fr) minmax(150px,.52fr);gap:clamp(14px,2.6vw,43px);align-items:center;margin-top:-3px}
+.caseSample{height:clamp(92px,12vw,138px);background:#424a2c center/cover no-repeat}
+.caseScent[data-zone="entry"] .caseSample{background-image:url('tea-card.webp')}
+.caseScent[data-zone="desk"] .caseSample{background-image:url('waterfall-card.webp')}
+.caseScent[data-zone="lounge"] .caseSample{background-image:url('vanilla-card.webp')}
+.caseScent .caseScentText h3{margin:6px 0 5px;font-size:clamp(1.48rem,3.15vw,3rem)}
+.caseScent .projectKicker{font-size:.78rem;color:#675337}
+.caseScentLinks .textLink{margin:0;justify-self:start;color:#62372b;font-size:.85rem}
+.caseScentLinks{display:grid;gap:5px;justify-content:start}
+@media(max-width:750px){
+ .caseLead h2{font-size:clamp(2.35rem,8vw,3.55rem)}
+ .caseLead h2 br{display:none}
+ .caseReading.caseScent{grid-template-columns:75px minmax(0,1fr);gap:10px 12px}
+ .caseScentLinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 12px}
+ .caseScentLinks .textLink{min-height:44px}
+ .caseSample{height:93px}
+ .caseAtlas .caseTabs button{grid-template-columns:12px auto;gap:1px 5px;min-height:58px}
+ .caseTabs button span{font-size:.59rem}
+ .caseTabs button b{font-size:.83rem}
+ .caseTabs button small{font-size:.65rem}
+}

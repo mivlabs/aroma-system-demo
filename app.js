@@ -22,10 +22,21 @@ const txt=(id,value)=>{el(id).textContent=value};
 const num=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 let manual=null,scent=0,review=false,zone='entry',projectZone=null;
 const zones={
- entry:['Входная группа','Первое впечатление','Открывающиеся двери меняют движение воздуха. На схеме отмечаем входную группу и проверяем, где аромат будет ощущаться стабильно.'],
- desk:['Стойка регистрации','Гость останавливается','У стойки гость проводит больше времени, чем у входа. Здесь важны ненавязчивая интенсивность и расстояние до рабочего места сотрудников.'],
- lounge:['Лаунж','Гость остаётся дольше','В лаунже нужна отдельная настройка: постоянный поток воздуха и длительное пребывание меняют то, как воспринимается композиция.']
+ entry:{name:'Входная группа',short:'Вход',moment:'У входа · первое впечатление',aroma:5,copy:'Лёгкая зелёная нота на входе. У открывающихся дверей особенно важно учесть поток воздуха, чтобы аромат не исчезал у порога.'},
+ desk:{name:'Стойка регистрации',short:'Стойка',moment:'У стойки · короткая пауза',aroma:3,copy:'Прохладное, свежее настроение у стойки. Здесь люди задерживаются, поэтому аромат должен оставаться заметным, но не навязчивым.'},
+ lounge:{name:'Лаунж',short:'Лаунж',moment:'В лаунже · хочется остаться',aroma:0,copy:'Тёплый акцент для тихой зоны. Ваниль лучше пробовать деликатно: гости проводят здесь больше времени, чем в холле.'}
 };
+let showcaseZone='entry';
+function previewZone(key){
+ const item=zones[key];
+ if(!item)return;
+ showcaseZone=key;
+ const name=aromas[item.aroma].name;
+ el('caseScent').dataset.zone=key;
+ txt('zoneMoment',item.moment);txt('zoneTitle',name);txt('zoneText',item.copy);
+ txt('hotelViewCaption',item.short+' · '+name);
+ el('followZoneScent').setAttribute('aria-label','Посмотреть аромат «'+name+'»');
+}
 function node(tag,text,cls){
  const n=document.createElement(tag);n.textContent=text;
  if(cls)n.className=cls;
@@ -137,20 +148,22 @@ el('review').addEventListener('click',()=>{
 for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener('click',()=>{
  zone=b.dataset.zone;
  for(const other of document.querySelectorAll('.caseTabs button'))other.setAttribute('aria-pressed',String(other===b));
- txt('zoneTitle',zones[zone][1]);txt('zoneText',zones[zone][2]);
+ previewZone(zone);
  const view=el('hotelView');
  view.dataset.zone=zone;
  for(const image of view.querySelectorAll('img[data-zone-view]')){
    if(image.dataset.zoneView===zone)image.removeAttribute('aria-hidden');
    else image.setAttribute('aria-hidden','true');
  }
- txt('hotelViewCaption',b.querySelector('span').textContent+' / '+zones[zone][0]);
  view.dispatchEvent(new CustomEvent('hotel-zone-change',{detail:{zone}}));
 });
+el('hotelView').addEventListener('hotel-scene-chapter',e=>previewZone(e.detail.zone));
+el('followZoneScent').addEventListener('click',()=>{scent=zones[showcaseZone].aroma;render();});
+previewZone(zone);
 el('useZone').addEventListener('click',()=>{
- const nextZone=zones[zone][0];
+ const nextZone=zones[showcaseZone].name;
  if(el('room').value!=='Отель'||projectZone!==nextZone){el('area').value='';el('areaExact').value='';el('ceiling').value='';manual=null;}
- el('room').value='Отель';projectZone=nextZone;render();
+ el('room').value='Отель';projectZone=nextZone;scent=zones[showcaseZone].aroma;render();
 });
 if(navigator.clipboard?.writeText){
  const b=el('copyBrief');
