@@ -145,6 +145,7 @@ for(const b of document.querySelectorAll('.caseTabs button'))b.addEventListener(
    else image.setAttribute('aria-hidden','true');
  }
  txt('hotelViewCaption',b.querySelector('span').textContent+' / '+zones[zone][0]);
+ view.dispatchEvent(new CustomEvent('hotel-zone-change',{detail:{zone}}));
 });
 el('useZone').addEventListener('click',()=>{
  const nextZone=zones[zone][0];

@@ -601,3 +601,17 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 .deviceList .choice strong,.scentStrip .choice strong{font-family:var(--type-ui);font-weight:550;letter-spacing:-.022em}
 .hero .eyebrow{letter-spacing:.08em}
 @media(max-width:520px){.hero h1{font-size:clamp(2.65rem,12.25vw,4rem)}}
+
+/* Motion is started by a zone press, never by scroll or loading the page. */
+.caseAtlas #hotelMotion{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:2;object-fit:cover;object-position:50% 56%;opacity:0;transition:opacity .20s linear}
+.caseAtlas .caseArt[data-zone="desk"] #hotelMotion,.caseAtlas .caseArt[data-zone="lounge"] #hotelMotion{object-position:50% 53%}
+.caseAtlas .caseArt[data-motion="playing"] #hotelMotion,.caseAtlas .caseArt[data-motion="paused"] #hotelMotion{opacity:1}
+.caseAtlas .caseArt figcaption{z-index:3;align-items:end}
+.caseArt figcaption div{display:grid;min-width:0;gap:3px}
+.caseArt figcaption div span:last-child{text-align:left}
+.caseArt figcaption small{color:#eadbc4;font-size:.69rem}
+.caseArt #hotelPlay{background:#1b1712bd;border:1px solid #efe1c88c;color:#fff4df;cursor:pointer;padding:7px 12px;min-height:44px;white-space:nowrap;font-size:.77rem}
+.caseArt #hotelPlay[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.caseAtlas #hotelMotion{transition:none}}
+.caseAtlas .caseArt img{transform:scale(1.14);transform-origin:50% 56%}
+.caseAtlas .caseArt img[data-zone-view="desk"],.caseAtlas .caseArt img[data-zone-view="lounge"]{transform-origin:50% 53%}
