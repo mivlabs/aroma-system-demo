@@ -1,51 +1,54 @@
 (() => {
- const view=document.getElementById('hotelView'),clip=document.getElementById('hotelMotion'),button=document.getElementById('hotelPlay');
- if(!view||!clip||!button||!clip.canPlayType('video/mp4'))return;
- const still=matchMedia('(prefers-reduced-motion: reduce)');
- const clips={entry:'hotel-entry.mp4',desk:'hotel-desk.mp4',lounge:'hotel-lounge.mp4'};
- let active=null, request=0;
- function clear(){
-   request++;
-   clip.pause();
-   if(clip.hasAttribute('src')){clip.removeAttribute('src');clip.load();}
-   active=null;
-   view.dataset.motion='still';
-   button.textContent='Смотреть проходку';
+ const view=document.getElementById('hotelView'),clip=document.getElementById('hotelMotion'),button=document.getElementById('hotelPlay'),caption=document.getElementById('hotelViewCaption');
+ if(!view||!clip||!button||!caption||!clip.canPlayType('video/mp4'))return;
+ const stills={entry:'01 / Входная группа',desk:'02 / Стойка регистрации',lounge:'03 / Лаунж'};
+ let version=0;
+ function setButton(label,playing=false){
+   button.textContent=label;button.setAttribute('aria-pressed',String(playing));
  }
- async function start(zone,force=false){
-   if(!clips[zone]||(!force&&still.matches))return;
-   const token=++request;
-   if(active!==zone){active=zone;clip.src=clips[zone];}
-   else if(clip.readyState>0)clip.currentTime=0;
-   view.dataset.motion='loading';button.textContent='Загружается…';
+ function reset(){
+   version++;clip.pause();
+   view.dataset.motion='still';caption.textContent=stills[view.dataset.zone];
+   setButton('Пройти по отелю');
+ }
+ async function start(){
+   if(!clip.hasAttribute('src'))clip.src='hotel-walkthrough.mp4';
+   const token=++version;
+   if(view.dataset.motion!=='paused'&&clip.readyState>0)clip.currentTime=0;
+   view.dataset.motion='loading';caption.textContent='Маршрут по отелю';setButton('Загружается…');
    try{
      await clip.play();
-     if(token!==request)return;
-     view.dataset.motion='playing';button.textContent='Пауза';
+     if(token!==version)return;
+     view.dataset.motion='playing';setButton('Пауза',true);
    }catch{
-     if(token===request){view.dataset.motion='still';button.textContent='Смотреть проходку';}
+     if(token!==version)return;
+     view.dataset.motion='still';caption.textContent=stills[view.dataset.zone];
+     setButton('Повторить попытку');
    }
  }
  button.hidden=false;
- view.addEventListener('hotel-zone-change',e=>{clear();start(e.detail.zone);});
+ button.setAttribute('aria-controls','hotelMotion');
+ button.setAttribute('aria-pressed','false');
+ view.addEventListener('hotel-zone-change',reset);
  button.addEventListener('click',()=>{
    if(!clip.paused&&view.dataset.motion==='playing'){
-     clip.pause();view.dataset.motion='paused';button.textContent='Продолжить';return;
+     clip.pause();view.dataset.motion='paused';setButton('Продолжить');return;
    }
-   if(view.dataset.motion==='paused'){
-     const token=++request;
-     clip.play().then(()=>{if(token===request){view.dataset.motion='playing';button.textContent='Пауза';}})
-       .catch(()=>{if(token===request)clear();});
-     return;
-   }
-   start(view.dataset.zone,true);
+   if(view.dataset.motion==='loading')return;
+   start();
+ });
+ clip.addEventListener('timeupdate',()=>{
+  if(view.dataset.motion==='playing'||view.dataset.motion==='paused'){
+    const label=clip.currentTime<8?'Вход → стойка':'Стойка → лаунж';
+    if(caption.textContent!==label)caption.textContent=label;
+  }
  });
  clip.addEventListener('ended',()=>{
-   view.dataset.motion='still';button.textContent='Повторить проходку';
+   view.dataset.motion='ended';caption.textContent='03 / Лаунж';setButton('Пройти ещё раз');
  });
  new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting&&view.dataset.motion==='playing'){
-     clip.pause();view.dataset.motion='paused';button.textContent='Продолжить';
+     clip.pause();view.dataset.motion='paused';setButton('Продолжить');
    }
- },{threshold:.10}).observe(view);
+ },{threshold:.08}).observe(view);
 })();

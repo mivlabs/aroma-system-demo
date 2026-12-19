@@ -615,3 +615,14 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
 @media (prefers-reduced-motion:reduce){.caseAtlas #hotelMotion{transition:none}}
 .caseAtlas .caseArt img{transform:scale(1.14);transform-origin:50% 56%}
 .caseAtlas .caseArt img[data-zone-view="desk"],.caseAtlas .caseArt img[data-zone-view="lounge"]{transform-origin:50% 53%}
+
+/* Continuous 1080p route: no video download or animation until Play. */
+.caseAtlas .caseArt img{transform:none}
+.caseAtlas .caseArt[data-motion="playing"] #hotelMotion,
+.caseAtlas .caseArt[data-motion="paused"] #hotelMotion,
+.caseAtlas .caseArt[data-motion="ended"] #hotelMotion{opacity:1;object-position:50% 50%}
+@media(max-width:600px){
+ .caseAtlas .caseArt[data-motion="playing"] #hotelMotion,
+ .caseAtlas .caseArt[data-motion="paused"] #hotelMotion,
+ .caseAtlas .caseArt[data-motion="ended"] #hotelMotion{object-fit:contain;background:#1f1b16}
+}
