@@ -677,7 +677,7 @@ main .deviceChapters .eyebrow,main .scentMast .eyebrow,main .storyHead .eyebrow{
  opacity:var(--vapor-alpha,.55);filter:contrast(1.56) brightness(.87) sepia(.83) hue-rotate(var(--vapor-hue,29deg)) saturate(var(--vapor-saturation,.82));
  transform:translate3d(var(--vapor-x,6%),var(--vapor-y,2%),0) rotate(-5deg) scale(1.04)}
 .caseArt[data-accord="desk"] .accordWisps:not([data-timed]){--vapor-hue:137deg;--vapor-saturation:.85}
-.caseArt[data-accord="lounge"] .accordWisps:not([data-timed]){--vapor-hue:0deg;--vapor-saturation:1.10}
+.caseArt[data-accord="lounge"] .accordWisps:not([data-timed]){--vapor-hue:0deg;--vapor-saturation:1.10;--vapor-alpha:.43}
 .accordLabel{opacity:var(--vapor-label,1)}
 .accordLabel:before{content:"";position:absolute;z-index:-1;inset:-35% -24% -62% -35%;background:radial-gradient(ellipse,#15120c78,transparent 71%)}
 .caseAtlas .caseArt figcaption{z-index:4}

@@ -30,7 +30,7 @@
      wisps.style.setProperty('--vapor-hue',mix(mix(29,137,blue),0,amber).toFixed(3)+'deg');
      const saturation=mix(mix(.82,.85,blue),1.10,amber)-.48*amber*(1-amber);
      wisps.style.setProperty('--vapor-saturation',saturation.toFixed(3));
-     wisps.style.setProperty('--vapor-alpha',mix(.69,.66,drift).toFixed(3));
+     wisps.style.setProperty('--vapor-alpha',(mix(.69,.66,drift)-.18*amber).toFixed(3));
      const titleDistance=Math.min(...cues.map(([a,b])=>Math.abs(t-(a+b)/2)));
      view.style.setProperty('--vapor-label',easeInOut(.13,.46,titleDistance).toFixed(3));
    }else clearScentTimeline();
